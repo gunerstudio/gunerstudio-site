@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gunér Studio – analog sound, measured from real hardware</title>
+<meta name="description" content="Gunér Studio makes audio plugins built from measurements of real studio hardware. Bohus Strip, an analog channel strip that learns your taste, is coming soon.">
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+  :root {
+    --bg: #111315; --panel: #1a1d21; --line: #2a2f35; --ink: #e9e4da; --muted: #9a958c;
+    --amber: #f2a541; --amber-soft: rgba(242,165,65,.14);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--ink); font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
+  a { color: var(--amber); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 28px; }
+
+  header { border-bottom: 1px solid var(--line); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+  .mark { display: flex; align-items: center; gap: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: 15px; color: var(--ink); }
+  .mark img { height: 34px; width: auto; display: block; }
+  nav a { color: var(--muted); margin-left: 26px; font-size: 15px; }
+  nav a:hover { color: var(--ink); text-decoration: none; }
+
+  .hero { padding: 120px 0 104px; position: relative; overflow: hidden; }
+  .hero::after { content: ""; position: absolute; right: -180px; top: -120px; width: 560px; height: 560px; border-radius: 50%;
+                 background: radial-gradient(circle, var(--amber-soft), transparent 65%); pointer-events: none; }
+  .hero .wrap { position: relative; }
+  .hero-logo { position: absolute; right: 28px; top: 50%; transform: translateY(-50%); width: 270px; height: auto; opacity: .92; }
+  .hero h1 { max-width: 600px; font-size: clamp(38px, 5.4vw, 58px); }
+  .hero .lead { max-width: 560px; }
+  .hero h1, .hero .lead, .hero .eyebrow { position: relative; z-index: 1; }
+  @media (max-width: 1060px) { .hero-logo { width: 220px; opacity: .25; } }
+  .eyebrow { color: var(--amber); font-size: 13px; letter-spacing: .22em; text-transform: uppercase; font-weight: 600; }
+  h1 { font-size: clamp(38px, 6vw, 64px); line-height: 1.08; letter-spacing: -.02em; margin: 18px 0 24px; max-width: 760px; font-weight: 700; }
+  .lead { font-size: 20px; color: var(--muted); max-width: 620px; }
+
+  section { padding: 88px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 30px; letter-spacing: -.01em; margin-bottom: 18px; }
+  .product { display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: start; }
+  .badge { display: inline-block; border: 1px solid var(--amber); color: var(--amber); border-radius: 999px; padding: 3px 12px;
+           font-size: 12px; letter-spacing: .16em; text-transform: uppercase; font-weight: 600; margin-bottom: 18px; }
+  .product p { color: var(--muted); margin-bottom: 16px; }
+  ul.features { list-style: none; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 10px 26px; }
+  ul.features li { padding: 15px 0; border-bottom: 1px solid var(--line); font-size: 15.5px; }
+  ul.features li:last-child { border-bottom: 0; }
+  .shot { margin-top: 64px; }
+  .shot img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line);
+              box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.02); }
+  .shot figcaption { color: var(--muted); font-size: 14px; margin-top: 14px; text-align: center; }
+  ul.features b { display: block; color: var(--ink); font-size: 15.5px; }
+  ul.features span { color: var(--muted); }
+
+  .about p { color: var(--muted); max-width: 680px; margin-bottom: 14px; }
+  .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .contact h3 { font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; font-weight: 600; }
+  .contact p { line-height: 1.75; }
+
+  footer { border-top: 1px solid var(--line); padding: 30px 0 44px; color: var(--muted); font-size: 14px; }
+
+  @media (max-width: 760px) {
+    nav { display: none; }
+    .hero { padding: 80px 0 72px; }
+    .hero-logo { display: none; }
+    .product, .contact { grid-template-columns: 1fr; gap: 32px; }
+    section { padding: 64px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="mark" href="#" aria-label="Gunér Studio">
+      <img src="logo-160.png" alt="" width="54" height="34">
+      Gunér Studio
+    </a>
+    <nav><a href="#bohus-strip">Bohus Strip</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <img class="hero-logo" src="logo.png" alt="Gunér Studio logo: two hands holding drumsticks with a sound wave between them" width="1194" height="754">
+      <div class="eyebrow">Audio plugins from Fjällbacka, Sweden</div>
+      <h1>Analog sound, measured from real hardware.</h1>
+      <p class="lead">Gunér Studio builds mixing tools from careful measurements of the studio equipment we use every day – so the plugin behaves the way the hardware does.</p>
+    </div>
+  </div>
+
+  <section id="bohus-strip">
+    <div class="wrap product">
+      <div>
+        <div class="badge">Coming soon</div>
+        <h2>Bohus Strip</h2>
+        <p>A complete analog channel strip in one plugin: preamp, gate and expander, two EQ voicings, four compressor types, de-esser, dynamic EQ and summing-mixer colour – each one measured from a real unit.</p>
+        <p>Its AUTO mode listens to your track and sets a starting point for that recording. Then it learns from your own mixes, so over time it starts where you would have ended up.</p>
+      </div>
+      <ul class="features">
+        <li><b>Measured, not guessed</b><span>Every module is built from measurements of real studio hardware.</span></li>
+        <li><b>AUTO that learns your taste</b><span>Adapts to each track – and to how you like to mix.</span></li>
+        <li><b>Four compressor characters</b><span>VCA, diode bridge, bus and FET in one strip.</span></li>
+        <li><b>Mac and Windows</b><span>AU and VST3, Apple Silicon and Intel.</span></li>
+      </ul>
+    </div>
+    <div class="wrap">
+      <figure class="shot">
+        <img src="bohus-strip.jpg" width="1528" height="1316" loading="lazy"
+             alt="Bohus Strip plugin window: preamp, gate, EQ, dynamics with VU meter, dynamic EQ, de-esser, colour and output sections">
+        <figcaption>Bohus Strip – beta version</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <div class="wrap">
+      <h2>About</h2>
+      <p>Gunér Studio is run by Karl Gunér, a musician and producer from Bohuslän on the Swedish west coast. The plugins grow out of real records and real sessions: the tools are made for the way music is actually mixed.</p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap contact">
+      <div>
+        <h3>Contact</h3>
+        <p><a href="mailto:karl@gunerstudio.se">karl@gunerstudio.se</a></p>
+      </div>
+      <div>
+        <h3>Company</h3>
+        <p>
+          Karl Gunér AB<br>
+          Org. no. 559415-4725<br>
+          Råröd 2C<br>
+          457 41 Fjällbacka<br>
+          Sweden
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Karl Gunér AB · Gunér Studio</div>
+</footer>
+
+</body>
+</html>
