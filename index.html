@@ -21,70 +21,93 @@
 <meta name="twitter:image" content="https://gunerstudio.se/og-image.jpg">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://gunerstudio.se/#org", "name": "Gunér Studio", "legalName": "Karl Gunér AB", "url": "https://gunerstudio.se/", "logo": "https://gunerstudio.se/logo.png", "email": "karl@gunerstudio.se", "address": {"@type": "PostalAddress", "streetAddress": "Råröd 2C", "postalCode": "457 41", "addressLocality": "Fjällbacka", "addressCountry": "SE"}}, {"@type": "SoftwareApplication", "name": "Bohus Strip", "applicationCategory": "MultimediaApplication", "applicationSubCategory": "Audio plugin (AU, VST3)", "operatingSystem": "macOS, Windows", "softwareVersion": "0.32 beta", "description": "Analog channel strip plugin built from measurements of real studio hardware: preamp, gate, EQ, four compressor types, dynamic EQ, de-esser and colour.", "image": "https://gunerstudio.se/bohus-strip.jpg", "url": "https://gunerstudio.se/#bohus-strip", "publisher": {"@id": "https://gunerstudio.se/#org"}}]}</script>
 <style>
-  :root {
-    --bg: #111315; --panel: #1a1d21; --line: #2a2f35; --ink: #e9e4da; --muted: #9a958c;
-    --amber: #f2a541; --amber-soft: rgba(242,165,65,.14);
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body { background: var(--bg); color: var(--ink); font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
-  a { color: var(--amber); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .wrap { max-width: 980px; margin: 0 auto; padding: 0 28px; }
+  :root { --bg:#111315; --panel:#1a1d21; --panel2:#15181b; --line:#2a2f35; --ink:#e9e4da; --muted:#9a958c; --amber:#f2a541; --amber-soft:rgba(242,165,65,.14); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--bg); color:var(--ink); font:17px/1.6 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif; }
+  a { color:var(--amber); text-decoration:none; } a:hover { text-decoration:underline; }
+  img { display:block; max-width:100%; height:auto; }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 28px; }
+  header { border-bottom:1px solid var(--line); position:sticky; top:0; background:rgba(17,19,21,.92); backdrop-filter:blur(8px); z-index:10; }
+  header .wrap { display:flex; align-items:center; justify-content:space-between; height:68px; }
+  .mark { display:flex; align-items:center; gap:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; font-size:15px; color:var(--ink); }
+  .mark:hover { text-decoration:none; } .mark img { height:32px; width:auto; }
+  nav { display:flex; align-items:center; }
+  nav a { color:var(--muted); margin-left:26px; font-size:15px; } nav a:hover { color:var(--ink); text-decoration:none; }
+  .mark, nav a { white-space:nowrap; }
+  nav a.pill { color:#15120d; background:var(--amber); padding:7px 16px; border-radius:999px; font-weight:700; }
+  .btn { display:inline-block; background:var(--amber); color:#15120d; font-weight:700; padding:14px 28px; border-radius:999px; font-size:16px; }
+  .btn:hover { text-decoration:none; filter:brightness(1.08); }
+  .btn.ghost { background:transparent; color:var(--ink); border:1px solid var(--line); margin-left:10px; }
+  .btn.ghost:hover { border-color:var(--muted); }
+  .eyebrow { color:var(--amber); font-size:13px; letter-spacing:.22em; text-transform:uppercase; font-weight:600; }
+  h1 { font-size:clamp(38px,5.4vw,62px); line-height:1.05; letter-spacing:-.025em; margin:16px 0 22px; font-weight:750; }
+  h2 { font-size:clamp(28px,3.6vw,40px); line-height:1.12; letter-spacing:-.02em; margin:12px 0 16px; }
+  h3 { font-size:22px; letter-spacing:-.01em; margin:10px 0 12px; }
+  .lead { font-size:20px; color:var(--muted); max-width:560px; }
+  p.m { color:var(--muted); margin-bottom:14px; }
 
-  header { border-bottom: 1px solid var(--line); }
-  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; }
-  .mark { display: flex; align-items: center; gap: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: 15px; color: var(--ink); }
-  .mark img { height: 34px; width: auto; display: block; }
-  nav a { color: var(--muted); margin-left: 26px; font-size: 15px; }
-  nav a:hover { color: var(--ink); text-decoration: none; }
+  .hero { padding:72px 0 40px; position:relative; overflow:hidden; }
+  .hero::after { content:""; position:absolute; right:-160px; top:-200px; width:760px; height:760px; border-radius:50%; background:radial-gradient(circle,var(--amber-soft),transparent 65%); pointer-events:none; }
+  .hero .grid { display:grid; grid-template-columns:.9fr 1.1fr; gap:48px; align-items:center; position:relative; z-index:1; }
+  .hero .cta { margin-top:32px; }
+  .hero .small { color:var(--muted); font-size:14px; margin-top:16px; }
+  .hero-shot { border-radius:12px; box-shadow:0 40px 100px rgba(0,0,0,.6),0 0 0 1px var(--line); transform:perspective(1600px) rotateY(-7deg) rotateX(2deg); }
 
-  .hero { padding: 120px 0 104px; position: relative; overflow: hidden; }
-  .hero::after { content: ""; position: absolute; right: -180px; top: -120px; width: 560px; height: 560px; border-radius: 50%;
-                 background: radial-gradient(circle, var(--amber-soft), transparent 65%); pointer-events: none; }
-  .hero .wrap { position: relative; }
-  .hero-logo { position: absolute; right: 28px; top: 50%; transform: translateY(-50%); width: 270px; height: auto; opacity: .92; }
-  .hero h1 { max-width: 600px; font-size: clamp(38px, 5.4vw, 58px); }
-  .hero .lead { max-width: 560px; }
-  .hero h1, .hero .lead, .hero .eyebrow { position: relative; z-index: 1; }
-  @media (max-width: 1060px) { .hero-logo { width: 220px; opacity: .25; } }
-  .eyebrow { color: var(--amber); font-size: 13px; letter-spacing: .22em; text-transform: uppercase; font-weight: 600; }
-  h1 { font-size: clamp(38px, 6vw, 64px); line-height: 1.08; letter-spacing: -.02em; margin: 18px 0 24px; max-width: 760px; font-weight: 700; }
-  .lead { font-size: 20px; color: var(--muted); max-width: 620px; }
+  .chips { border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:var(--panel2); }
+  .chips .wrap { display:flex; flex-wrap:wrap; justify-content:center; gap:10px 34px; padding:20px 28px; color:var(--muted); font-size:15px; }
+  .chips b { color:var(--ink); font-weight:600; }
 
-  section { padding: 88px 0; border-top: 1px solid var(--line); }
-  h2 { font-size: 30px; letter-spacing: -.01em; margin-bottom: 18px; }
-  .product { display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: start; }
-  .badge { display: inline-block; border: 1px solid var(--amber); color: var(--amber); border-radius: 999px; padding: 3px 12px;
-           font-size: 12px; letter-spacing: .16em; text-transform: uppercase; font-weight: 600; margin-bottom: 18px; }
-  .product p { color: var(--muted); margin-bottom: 16px; }
-  ul.features { list-style: none; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 10px 26px; }
-  ul.features li { padding: 15px 0; border-bottom: 1px solid var(--line); font-size: 15.5px; }
-  ul.features li:last-child { border-bottom: 0; }
-  .shot { margin-top: 64px; }
-  .shot img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line);
-              box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.02); }
-  .shot figcaption { color: var(--muted); font-size: 14px; margin-top: 14px; text-align: center; }
-  ul.features b { display: block; color: var(--ink); font-size: 15.5px; }
-  ul.features span { color: var(--muted); }
+  section { padding:96px 0; }
+  section + section { border-top:1px solid var(--line); }
+  .center { text-align:center; max-width:720px; margin:0 auto 56px; }
+  .center .lead { margin:0 auto; }
 
-  .about p { color: var(--muted); max-width: 680px; margin-bottom: 14px; }
-  .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
-  .contact h3 { font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; font-weight: 600; }
-  .contact p { line-height: 1.75; }
+  .feat { display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center; margin-bottom:104px; }
+  .feat:last-child { margin-bottom:0; }
+  .feat.solo { grid-template-columns:1fr; max-width:720px; margin-left:auto; margin-right:auto; text-align:center; background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:44px; }
+  .feat.solo ul { display:inline-block; text-align:left; }
+  .feat.flip .txt { order:2; }
+  .feat .num { color:var(--amber); font-weight:700; font-size:14px; letter-spacing:.18em; }
+  .feat ul { list-style:none; margin-top:18px; }
+  .feat li { padding:7px 0 7px 24px; position:relative; color:var(--ink); font-size:16px; }
+  .feat li::before { content:""; position:absolute; left:0; top:16px; width:9px; height:9px; border-radius:50%; background:var(--amber); }
+  .feat li span { color:var(--muted); }
+  .shot { border-radius:12px; overflow:hidden; box-shadow:0 26px 70px rgba(0,0,0,.55),0 0 0 1px var(--line); }
+  .pair { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .pair figcaption, .cap { color:var(--muted); font-size:13px; text-align:center; margin-top:8px; letter-spacing:.06em; text-transform:uppercase; }
+  .stack > * + * { margin-top:14px; }
 
-  .btn { display: inline-block; background: var(--amber); color: #15120d; font-weight: 700; padding: 13px 26px; border-radius: 999px; font-size: 16px; }
-  .btn:hover { text-decoration: none; filter: brightness(1.08); }
-  .cta { margin-top: 34px; position: relative; z-index: 1; }
+  .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .step { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:28px; }
+  .step .n { width:36px; height:36px; border-radius:50%; border:1px solid var(--amber); color:var(--amber); display:flex; align-items:center; justify-content:center; font-weight:700; margin-bottom:14px; }
+  .step p { color:var(--muted); font-size:16px; }
 
-  footer { border-top: 1px solid var(--line); padding: 30px 0 44px; color: var(--muted); font-size: 14px; }
+  .extras { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+  .extras div { background:var(--panel); padding:24px 26px; }
+  .extras b { display:block; margin-bottom:4px; } .extras span { color:var(--muted); font-size:15.5px; }
 
-  @media (max-width: 760px) {
-    nav { display: none; }
-    .hero { padding: 80px 0 72px; }
-    .hero-logo { display: none; }
-    .product, .contact { grid-template-columns: 1fr; gap: 32px; }
-    section { padding: 64px 0; }
+  .band { background:linear-gradient(135deg,#2a2012,#16130f 60%); border:1px solid #3a2e1c; border-radius:20px; padding:56px; display:grid; grid-template-columns:1.3fr .7fr; gap:40px; align-items:center; }
+  .band ul { list-style:none; } .band li { padding:5px 0; color:var(--muted); } .band li b { color:var(--ink); }
+  .band .go { text-align:right; } .band .go p { color:var(--muted); font-size:14px; margin-top:12px; }
+
+  .about p { color:var(--muted); max-width:680px; margin-bottom:14px; }
+  .contact { display:grid; grid-template-columns:1fr 1fr; gap:40px; }
+  .contact h4 { font-size:13px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); margin-bottom:12px; font-weight:600; }
+  .contact p { line-height:1.75; }
+  footer { border-top:1px solid var(--line); padding:30px 0 44px; color:var(--muted); font-size:14px; }
+
+  @media (max-width:900px) {
+    nav a:not(.pill) { display:none; }
+    .hero { padding:48px 0 24px; }
+    .hero .grid, .feat, .band, .contact { grid-template-columns:1fr; gap:32px; }
+    .hero-shot { transform:none; }
+    .feat.flip .txt { order:0; }
+    .feat { margin-bottom:72px; }
+    .steps, .extras { grid-template-columns:1fr; }
+    .band { padding:32px; } .band .go { text-align:left; }
+    section { padding:68px 0; }
+    .btn.ghost { margin:12px 0 0; }
   }
 </style>
 </head>
@@ -96,51 +119,166 @@
       <img src="logo-160.png" alt="" width="54" height="34">
       Gunér Studio
     </a>
-    <nav><a href="#bohus-strip">Bohus Strip</a><a href="beta.html">Beta</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+    <nav><a href="#tour">Tour</a><a href="#how">How it's made</a><a href="#about">About</a><a class="pill" href="beta.html">Join the beta</a></nav>
   </div>
 </header>
 
 <main>
   <div class="hero">
-    <div class="wrap">
-      <img class="hero-logo" src="logo.png" alt="Gunér Studio logo: two hands holding drumsticks with a sound wave between them" width="1194" height="754">
-      <div class="eyebrow">Audio plugins from Fjällbacka, Sweden</div>
-      <h1>Analog sound, measured from real hardware.</h1>
-      <p class="lead">Gunér Studio builds mixing tools from careful measurements of the studio equipment we use every day – so the plugin behaves the way the hardware does.</p>
-      <p class="cta"><a class="btn" href="beta.html">Apply to beta test Bohus Strip</a></p>
+    <div class="wrap grid">
+      <div>
+        <div class="eyebrow">Bohus Strip · Beta 0.32</div>
+        <h1>A rack of real hardware, in one channel strip.</h1>
+        <p class="lead">Preamp, gate, three EQs, four compressors, dynamic EQ, de-esser and colour – every one measured from a real unit in a studio in Fjällbacka, on the Swedish west coast.</p>
+        <div class="cta"><a class="btn" href="beta.html">Apply to beta test</a><a class="btn ghost" href="#tour">Take the tour</a></div>
+        <p class="small">Mac &amp; Windows · AU &amp; VST3 · Free full license for selected testers</p>
+      </div>
+      <img class="hero-shot" src="bohus-strip.jpg" width="1528" height="1316"
+           alt="Bohus Strip plugin window: preamp, gate, EQ, dynamics with VU meter, dynamic EQ, de-esser, colour and output sections">
     </div>
   </div>
 
-  <section id="bohus-strip">
-    <div class="wrap product">
-      <div>
-        <div class="badge">Beta 0.32 · Testers wanted</div>
-        <h2>Bohus Strip</h2>
-        <p>A complete analog channel strip in one plugin: preamp, gate and expander, two EQ voicings, four compressor types, de-esser, dynamic EQ and summing-mixer colour – each one measured from a real unit.</p>
-        <p>Its AUTO mode listens to your track and sets a starting point for that recording. Then it learns from your own mixes, so over time it starts where you would have ended up.</p>
-        <p>The EQs step exactly like the originals – same frequencies, same gain ranges – and A/B compare crossfades smoothly, so you can switch while the music plays.</p>
-        <p><a class="btn" href="beta.html">Become a beta tester</a></p>
-      </div>
-      <ul class="features">
-        <li><b>Measured, not guessed</b><span>Every module is built from measurements of real studio hardware.</span></li>
-        <li><b>AUTO that learns your taste</b><span>Adapts to each track – and to how you like to mix.</span></li>
-        <li><b>Four compressor characters</b><span>VCA, diode bridge, bus and FET in one strip.</span></li>
-        <li><b>Dynamic EQ you can hear</b><span>Listen to exactly what the detector reacts to.</span></li>
-        <li><b>Mac and Windows</b><span>AU and VST3, Apple Silicon and Intel.</span></li>
-      </ul>
-    </div>
+  <div class="chips"><div class="wrap">
+    <span><b>3</b> EQ voicings</span><span><b>4</b> compressor characters</span><span><b>Dynamic EQ</b> with listen</span>
+    <span><b>De-esser</b></span><span><b>Colour</b> &amp; drive</span><span><b>AUTO</b> that learns your taste</span>
+  </div></div>
+
+  <section id="tour">
     <div class="wrap">
-      <figure class="shot">
-        <img src="bohus-strip.jpg" width="1528" height="1316" loading="lazy"
-             alt="Bohus Strip plugin window: preamp, gate, EQ, dynamics with VU meter, dynamic EQ, de-esser, colour and output sections">
-        <figcaption>Bohus Strip – beta 0.32</figcaption>
-      </figure>
+      <div class="center">
+        <div class="eyebrow">The tour</div>
+        <h2>Every section behaves like the box it came from.</h2>
+        <p class="lead">Not "inspired by". Measured – knob position by knob position – and rebuilt so the plugin reacts the way the hardware does.</p>
+      </div>
+
+      <div class="feat">
+        <div class="txt">
+          <div class="num">01 · EQ</div>
+          <h3>Knobs that click where the hardware clicks.</h3>
+          <p class="m">Choose between two classic voicings. The INDUCTOR EQ has the stepped frequencies, the broad musical bells and the shelf-or-bell switches of an old inductor design. The CONSOLE EQ is the quick, punchy op-amp EQ from a large-format desk. Same steps, same gain ranges as the originals.</p>
+          <ul>
+            <li>INDUCTOR <span>– low at 35, 60, 100 or 220 Hz, six mid steps, normal or high Q</span></li>
+            <li>CONSOLE <span>– 60 or 100 Hz low, ±14 dB mid, ±10 dB shelves</span></li>
+            <li>COMBO <span>– the inductor's boosts with the console's cuts, fully sweepable</span></li>
+          </ul>
+        </div>
+        <div class="pair">
+          <figure><img class="shot" src="img/eq-inductor.jpg" width="616" height="558" loading="lazy" alt="Inductor EQ section with stepped frequency switches"><figcaption>Inductor</figcaption></figure>
+          <figure><img class="shot" src="img/eq-console.jpg" width="616" height="558" loading="lazy" alt="Console EQ section"><figcaption>Console</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="feat flip">
+        <div class="txt">
+          <div class="num">02 · Dynamics</div>
+          <h3>Four compressors. One real VU.</h3>
+          <p class="m">Switch character without leaving the strip – from clean and controlled to completely flattened. The VU needle moves with the ballistics of a real meter, so you can mix with your eyes half closed.</p>
+          <ul>
+            <li>VCA <span>– tight and transparent, for vocals and bass</span></li>
+            <li>DIODE BRIDGE <span>– thick, rounded and slightly grainy</span></li>
+            <li>BUS <span>– the glue you put across a mix</span></li>
+            <li>FET CRUSH <span>– every button in, for drum rooms that explode</span></li>
+          </ul>
+        </div>
+        <img class="shot" src="img/dynamics.jpg" width="616" height="528" loading="lazy" alt="Dynamics section with compressor type selector and VU meter">
+      </div>
+
+      <div class="feat">
+        <div class="txt">
+          <div class="num">03 · Dynamic EQ</div>
+          <h3>Hear what it hears.</h3>
+          <p class="m">Two bands that only act when they need to: tame harsh top end on loud notes, or keep a boomy low end in check. Click the lamp and you hear exactly what the detector listens to – setting it up takes seconds instead of guesswork.</p>
+          <ul>
+            <li>Bell or shelf, cut or lift</li>
+            <li>Listen mode on both bands</li>
+            <li>Thresholds calibrated across the whole frequency range</li>
+          </ul>
+        </div>
+        <img class="shot" src="img/dyneq.jpg" width="616" height="396" loading="lazy" alt="Dynamic EQ section with listen lamp lit">
+      </div>
+
+      <div class="feat flip">
+        <div class="txt">
+          <div class="num">04 · Preamp, de-esser &amp; colour</div>
+          <h3>The part you feel before you hear it.</h3>
+          <p class="m">Push the input stage for harmonics and weight, add SHEEN for air, and finish with summing-mixer colour that glues a track the way a real desk does. A de-esser takes the edge off sibilance without dulling the voice.</p>
+        </div>
+        <div class="stack">
+          <img class="shot" src="img/preamp.jpg" width="616" height="228" loading="lazy" alt="Preamp section with input, drive, sheen and phase">
+          <img class="shot" src="img/deess-color.jpg" width="616" height="258" loading="lazy" alt="De-esser and colour sections">
+        </div>
+      </div>
+
+      <div class="feat">
+        <div class="txt">
+          <div class="num">05 · Curve &amp; analyzer</div>
+          <h3>See the curve. Trust your ears.</h3>
+          <p class="m">Open the curve to see what the EQ is actually doing – including the bumps and dips that make the old designs sound the way they do – drawn over a calibrated spectrum of your track.</p>
+        </div>
+        <img class="shot" src="img/curve.jpg" width="1480" height="674" loading="lazy" alt="EQ curve drawn over the output spectrum">
+      </div>
+
+      <div class="feat solo">
+        <div class="txt">
+          <div class="num">06 · AUTO</div>
+          <h3>A starting point that knows how you mix.</h3>
+          <p class="m">Press AUTO and play your track. Bohus Strip listens, recognises what it is – vocal, bass, drums, guitar – and sets a sensible starting point for that recording. When you have dialled in a sound you love, press Learn: it remembers where you ended up for that kind of source, so the next starting point is closer to your taste.</p>
+          <ul>
+            <li>Listens to your actual recording, not a genre preset</li>
+            <li>Learns from your own settings – stored on your computer only</li>
+            <li>Never takes over: every knob is still yours</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="center">
+        <div class="eyebrow">How it's made</div>
+        <h2>Measured, not guessed.</h2>
+        <p class="lead">Every module started as a box in the studio rack – and a long series of measurements.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><h3>Measure</h3><p>Sweeps, noise and level steps through the real units, at every switch position and across the gain range – so the steps, curves and quirks are captured, not imagined.</p></div>
+        <div class="step"><div class="n">2</div><h3>Rebuild</h3><p>Curves, saturation and timing are fitted to the measurements, position by position, and rebuilt to run efficiently on a modern computer.</p></div>
+        <div class="step"><div class="n">3</div><h3>Compare</h3><p>The plugin is checked against the hardware with the same test signals and on real music, and tuned until they react the same way under the fingers.</p></div>
+      </div>
+
+      <div style="height:56px"></div>
+      <div class="extras">
+        <div><b>Smooth A/B</b><span>Compare two settings with a short crossfade – no clicks while the music plays.</span></div>
+        <div><b>Mid/side &amp; width</b><span>Work in M/S, adjust stereo width, swap left and right.</span></div>
+        <div><b>External sidechain</b><span>Key the gate or compressor from another track.</span></div>
+        <div><b>Re-orderable chain</b><span>Change the order of the modules to suit the source.</span></div>
+        <div><b>Plasma &amp; VU metering</b><span>Peak meters in and out, plus a VU that can show input, output or gain reduction.</span></div>
+        <div><b>Resizable</b><span>Scale the window to your screen.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="band">
+        <div>
+          <div class="eyebrow">Beta testers wanted</div>
+          <h2>Put it on your next session.</h2>
+          <ul>
+            <li><b>You get</b> early access and a free full license at launch.</li>
+            <li><b>I ask</b> that you use it on real projects and tell me honestly what works.</li>
+            <li><b>Mac &amp; Windows</b>, AU &amp; VST3. 10–20 places.</li>
+          </ul>
+        </div>
+        <div class="go"><a class="btn" href="beta.html">Apply now</a><p>Applications close 10 January 2027</p></div>
+      </div>
     </div>
   </section>
 
   <section id="about" class="about">
     <div class="wrap">
-      <h2>About</h2>
+      <div class="eyebrow">About</div>
+      <h2>Made in Fjällbacka.</h2>
       <p>Gunér Studio is run by Karl Gunér, a musician and producer from Bohuslän on the Swedish west coast. The plugins grow out of real records and real sessions: the tools are made for the way music is actually mixed.</p>
     </div>
   </section>
@@ -148,25 +286,19 @@
   <section id="contact">
     <div class="wrap contact">
       <div>
-        <h3>Contact</h3>
+        <h4>Contact</h4>
         <p><a href="mailto:karl@gunerstudio.se">karl@gunerstudio.se</a></p>
       </div>
       <div>
-        <h3>Company</h3>
-        <p>
-          Karl Gunér AB<br>
-          Org. no. 559415-4725<br>
-          Råröd 2C<br>
-          457 41 Fjällbacka<br>
-          Sweden
-        </p>
+        <h4>Company</h4>
+        <p>Karl Gunér AB<br>Org. no. 559415-4725<br>Råröd 2C<br>457 41 Fjällbacka<br>Sweden</p>
       </div>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">© 2026 Karl Gunér AB · Gunér Studio</div>
+  <div class="wrap">© 2026 Karl Gunér AB · Gunér Studio · <a href="beta.html">Beta</a></div>
 </footer>
 
 </body>
