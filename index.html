@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gunér Studio – analog sound, measured from real hardware</title>
-<meta name="description" content="Gunér Studio makes audio plugins built from measurements of real studio hardware. Bohus Strip, an analog channel strip that learns your taste, is coming soon.">
+<meta name="description" content="Gunér Studio makes audio plugins built from measurements of real studio hardware. Bohus Strip, an analog channel strip that learns your taste, is in public beta.">
 <link rel="icon" type="image/png" href="favicon.png">
 <style>
   :root {
@@ -59,6 +59,10 @@
   .contact h3 { font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; font-weight: 600; }
   .contact p { line-height: 1.75; }
 
+  .btn { display: inline-block; background: var(--amber); color: #15120d; font-weight: 700; padding: 13px 26px; border-radius: 999px; font-size: 16px; }
+  .btn:hover { text-decoration: none; filter: brightness(1.08); }
+  .cta { margin-top: 34px; position: relative; z-index: 1; }
+
   footer { border-top: 1px solid var(--line); padding: 30px 0 44px; color: var(--muted); font-size: 14px; }
 
   @media (max-width: 760px) {
@@ -78,7 +82,7 @@
       <img src="logo-160.png" alt="" width="54" height="34">
       Gunér Studio
     </a>
-    <nav><a href="#bohus-strip">Bohus Strip</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+    <nav><a href="#bohus-strip">Bohus Strip</a><a href="beta.html">Beta</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
   </div>
 </header>
 
@@ -89,21 +93,25 @@
       <div class="eyebrow">Audio plugins from Fjällbacka, Sweden</div>
       <h1>Analog sound, measured from real hardware.</h1>
       <p class="lead">Gunér Studio builds mixing tools from careful measurements of the studio equipment we use every day – so the plugin behaves the way the hardware does.</p>
+      <p class="cta"><a class="btn" href="beta.html">Apply to beta test Bohus Strip</a></p>
     </div>
   </div>
 
   <section id="bohus-strip">
     <div class="wrap product">
       <div>
-        <div class="badge">Coming soon</div>
+        <div class="badge">Beta 0.32 · Testers wanted</div>
         <h2>Bohus Strip</h2>
         <p>A complete analog channel strip in one plugin: preamp, gate and expander, two EQ voicings, four compressor types, de-esser, dynamic EQ and summing-mixer colour – each one measured from a real unit.</p>
         <p>Its AUTO mode listens to your track and sets a starting point for that recording. Then it learns from your own mixes, so over time it starts where you would have ended up.</p>
+        <p>The EQs step exactly like the originals – same frequencies, same gain ranges – and A/B compare crossfades smoothly, so you can switch while the music plays.</p>
+        <p><a class="btn" href="beta.html">Become a beta tester</a></p>
       </div>
       <ul class="features">
         <li><b>Measured, not guessed</b><span>Every module is built from measurements of real studio hardware.</span></li>
         <li><b>AUTO that learns your taste</b><span>Adapts to each track – and to how you like to mix.</span></li>
         <li><b>Four compressor characters</b><span>VCA, diode bridge, bus and FET in one strip.</span></li>
+        <li><b>Dynamic EQ you can hear</b><span>Listen to exactly what the detector reacts to.</span></li>
         <li><b>Mac and Windows</b><span>AU and VST3, Apple Silicon and Intel.</span></li>
       </ul>
     </div>
@@ -111,7 +119,7 @@
       <figure class="shot">
         <img src="bohus-strip.jpg" width="1528" height="1316" loading="lazy"
              alt="Bohus Strip plugin window: preamp, gate, EQ, dynamics with VU meter, dynamic EQ, de-esser, colour and output sections">
-        <figcaption>Bohus Strip – beta version</figcaption>
+        <figcaption>Bohus Strip – beta 0.32</figcaption>
       </figure>
     </div>
   </section>

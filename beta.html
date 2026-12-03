@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beta test Bohus Strip – Gunér Studio</title>
+<meta name="description" content="Apply to beta test Bohus Strip, an analog channel strip plugin measured from real studio hardware. Selected testers get a free full license at launch.">
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+  :root {
+    --bg: #111315; --panel: #1a1d21; --line: #2a2f35; --ink: #e9e4da; --muted: #9a958c;
+    --amber: #f2a541; --amber-soft: rgba(242,165,65,.14);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--ink); font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
+  a { color: var(--amber); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 28px; }
+
+  header { border-bottom: 1px solid var(--line); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; max-width: 980px; }
+  .mark { display: flex; align-items: center; gap: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: 15px; color: var(--ink); }
+  .mark:hover { text-decoration: none; }
+  .mark img { height: 34px; width: auto; display: block; }
+  nav a { color: var(--muted); margin-left: 26px; font-size: 15px; }
+  nav a:hover { color: var(--ink); text-decoration: none; }
+
+  .hero { padding: 88px 0 64px; position: relative; overflow: hidden; }
+  .hero::after { content: ""; position: absolute; right: -200px; top: -160px; width: 560px; height: 560px; border-radius: 50%;
+                 background: radial-gradient(circle, var(--amber-soft), transparent 65%); pointer-events: none; }
+  .eyebrow { color: var(--amber); font-size: 13px; letter-spacing: .22em; text-transform: uppercase; font-weight: 600; }
+  h1 { font-size: clamp(34px, 5.2vw, 54px); line-height: 1.1; letter-spacing: -.02em; margin: 16px 0 20px; font-weight: 700; }
+  .lead { font-size: 20px; color: var(--muted); max-width: 640px; }
+  .deadline { display: inline-block; margin-top: 26px; border: 1px solid var(--amber); color: var(--amber); border-radius: 999px; padding: 5px 16px;
+              font-size: 13px; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; }
+
+  section { padding: 64px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 28px; letter-spacing: -.01em; margin-bottom: 18px; }
+  h3 { font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: var(--amber); margin-bottom: 12px; font-weight: 600; }
+  p { margin-bottom: 14px; }
+  .muted { color: var(--muted); }
+
+  .deal { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 24px 26px; }
+  .card ul { list-style: none; }
+  .card li { padding: 8px 0 8px 22px; position: relative; color: var(--ink); font-size: 16px; }
+  .card li::before { content: ""; position: absolute; left: 0; top: 17px; width: 8px; height: 8px; border-radius: 50%; background: var(--amber); }
+  .card li span { color: var(--muted); }
+
+  form { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 30px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  label { display: block; font-size: 14px; color: var(--muted); margin: 0 0 6px; }
+  .field { margin-bottom: 18px; }
+  input[type=text], input[type=email], input[type=url], select, textarea {
+    width: 100%; background: #0e1012; border: 1px solid var(--line); border-radius: 9px; color: var(--ink);
+    font: inherit; font-size: 16px; padding: 11px 13px; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--amber); }
+  textarea { min-height: 120px; resize: vertical; }
+  .check { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; color: var(--ink); margin: 6px 0 22px; }
+  .check input { margin-top: 5px; accent-color: var(--amber); width: 18px; height: 18px; flex: none; }
+  .btn { display: inline-block; background: var(--amber); color: #15120d; font-weight: 700; padding: 13px 28px; border-radius: 999px;
+         font-size: 16px; border: 0; cursor: pointer; font-family: inherit; }
+  .btn:hover { text-decoration: none; filter: brightness(1.08); }
+  .btn.ghost { background: transparent; color: var(--amber); border: 1px solid var(--amber); margin-left: 10px; }
+  .note { font-size: 14px; color: var(--muted); margin-top: 16px; }
+  #done { display: none; margin-top: 20px; border: 1px solid var(--amber); border-radius: 12px; padding: 18px 20px; background: var(--amber-soft); }
+  #done p:last-child { margin-bottom: 0; }
+
+  .terms ol { padding-left: 22px; }
+  .terms li { margin-bottom: 12px; color: var(--muted); }
+  .terms li b { color: var(--ink); }
+
+  footer { border-top: 1px solid var(--line); padding: 30px 0 44px; color: var(--muted); font-size: 14px; }
+
+  @media (max-width: 760px) {
+    nav { display: none; }
+    .hero { padding: 64px 0 48px; }
+    .deal, .row { grid-template-columns: 1fr; gap: 0; }
+    .deal .card + .card { margin-top: 18px; }
+    form { padding: 22px; }
+    .btn.ghost { margin: 12px 0 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="mark" href="index.html" aria-label="Gunér Studio – home">
+      <img src="logo-160.png" alt="" width="54" height="34">
+      Gunér Studio
+    </a>
+    <nav><a href="index.html#bohus-strip">Bohus Strip</a><a href="#apply">Apply</a><a href="#terms">Terms</a><a href="index.html#contact">Contact</a></nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Bohus Strip · Beta 0.32</div>
+      <h1>Beta testers wanted.</h1>
+      <p class="lead">I'm looking for a small group of producers and engineers to use Bohus Strip on real projects before release. Selected testers get a free full license when the official version launches.</p>
+      <div class="deadline">Applications close <span id="deadline">10 January 2027</span></div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="deal">
+        <div class="card">
+          <h3>You get</h3>
+          <ul>
+            <li>Early access to Bohus Strip <span>– Mac and Windows, AU and VST3</span></li>
+            <li>A free full license at launch <span>– if you complete the beta</span></li>
+            <li>A direct line to the developer <span>– your feedback shapes the release</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>I ask</h3>
+          <ul>
+            <li>Use it on at least one real project <span>during the beta period</span></li>
+            <li>Send honest feedback <span>– what works, what doesn't, what crashes</span></li>
+            <li>Keep the beta to yourself <span>– don't share the installer or license</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="note">System: macOS (Apple Silicon or Intel) with an AU or VST3 host, or Windows 10/11 64-bit with a VST3 host. Pro Tools (AAX) support is planned but not part of this beta round.</p>
+    </div>
+  </section>
+
+  <section id="apply">
+    <div class="wrap">
+      <h2>Apply</h2>
+      <p class="muted">Fill in the form and press <b>Send application</b>. It opens an email in your own mail app with everything filled in – just press send. About 10–20 testers will be selected, with a spread of DAWs, platforms and genres. Everyone who applies gets an answer.</p>
+
+      <form id="form" novalidate>
+        <div class="row">
+          <div class="field"><label for="name">Name *</label><input id="name" type="text" autocomplete="name" required></div>
+          <div class="field"><label for="email">Email *</label><input id="email" type="email" autocomplete="email" required></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="country">Country</label><input id="country" type="text" autocomplete="country-name"></div>
+          <div class="field"><label for="os">Computer *</label>
+            <select id="os" required>
+              <option value="">Choose…</option>
+              <option>Mac – Apple Silicon</option>
+              <option>Mac – Intel</option>
+              <option>Windows</option>
+              <option>Both Mac and Windows</option>
+            </select></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="daw">DAW(s) *</label><input id="daw" type="text" placeholder="e.g. Logic Pro, Cubase, Reaper" required></div>
+          <div class="field"><label for="genre">Music you make</label><input id="genre" type="text" placeholder="e.g. indie pop, metal, film score"></div>
+        </div>
+        <div class="field"><label for="link">Link to something you've worked on</label><input id="link" type="url" placeholder="Spotify, SoundCloud, YouTube, website…"></div>
+        <div class="field"><label for="why">Why should you be one of the testers? *</label><textarea id="why" required></textarea></div>
+        <label class="check"><input id="agree" type="checkbox" required> I have read and accept the <a href="#terms">beta terms</a> below.</label>
+        <button class="btn" type="submit">Send application</button><button class="btn ghost" type="button" id="copy">Copy text instead</button>
+        <p class="note" id="err" style="color:#e8826b;display:none"></p>
+        <div id="done">
+          <p><b>Your mail app should now open with the application.</b> Press send there to apply.</p>
+          <p class="muted">Nothing happened? Press <b>Copy text instead</b> and email it to <a href="mailto:karl@gunerstudio.se">karl@gunerstudio.se</a>, or send it as a DM on social media.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section id="terms" class="terms">
+    <div class="wrap">
+      <h2>Beta terms</h2>
+      <p class="muted">Short and plain. By applying and installing the beta you agree to the following.</p>
+      <ol>
+        <li><b>Beta software.</b> Bohus Strip beta is unfinished software provided "as is", without warranty. It may contain bugs, crash your DAW or behave unexpectedly. Save your work often and keep backups of your sessions. Karl Gunér AB is not liable for lost work, data or income caused by the beta, to the extent permitted by law.</li>
+        <li><b>Personal and non-transferable.</b> Your beta installer and license are for you only. Don't share, upload or resell them.</li>
+        <li><b>Beta period.</b> The beta runs from when you receive it until the official release, roughly four to eight weeks. Beta builds may stop working after the official release.</li>
+        <li><b>Feedback.</b> I ask you to use Bohus Strip on at least one real project and send feedback during the beta period. Feedback, bug reports and suggestions you send can be used freely to improve Bohus Strip, without compensation beyond what is stated here.</li>
+        <li><b>Free license.</b> Testers who take part and send feedback during the beta period get a free, personal full license for Bohus Strip when the official version launches. The license cannot be exchanged for money.</li>
+        <li><b>Talking about it.</b> You're welcome to say that you're testing Bohus Strip and share your impressions, audio and screenshots. Please mention that it's a beta, since the sound and interface may still change.</li>
+        <li><b>Your session audio stays with you.</b> The plugin doesn't send audio or project data anywhere.</li>
+        <li><b>Selection.</b> Testers are chosen by Gunér Studio. There is no right to be selected, and the number of places is limited.</li>
+        <li><b>Your data.</b> Your application is used only to choose testers and to run the beta and the launch. It is stored by Karl Gunér AB, never sold or shared, and deleted on request – email <a href="mailto:karl@gunerstudio.se">karl@gunerstudio.se</a>. Applications from people not selected are deleted within six months.</li>
+        <li><b>Changes.</b> These terms may be updated during the beta. Testers will be told by email about any important change.</li>
+      </ol>
+      <p class="note">Beta organised by Karl Gunér AB (Gunér Studio), org. no. 559415-4725, Råröd 2C, 457 41 Fjällbacka, Sweden. Swedish law applies.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Karl Gunér AB · Gunér Studio · <a href="index.html">gunerstudio.se</a></div>
+</footer>
+
+<script>
+(function () {
+  var TO = "karl@gunerstudio.se";
+  var $ = function (id) { return document.getElementById(id); };
+  function val(id) { return ($(id).value || "").trim(); }
+  function text() {
+    return [
+      "Bohus Strip beta application", "",
+      "Name: " + val("name"),
+      "Email: " + val("email"),
+      "Country: " + val("country"),
+      "Computer: " + val("os"),
+      "DAW(s): " + val("daw"),
+      "Music I make: " + val("genre"),
+      "Link: " + val("link"), "",
+      "Why me:", val("why"), "",
+      "I have read and accept the beta terms at gunerstudio.se/beta.html"
+    ].join("\n");
+  }
+  function check() {
+    var miss = [];
+    if (!val("name")) miss.push("name");
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val("email"))) miss.push("a valid email");
+    if (!val("os")) miss.push("computer");
+    if (!val("daw")) miss.push("DAW");
+    if (!val("why")) miss.push("why you should be a tester");
+    if (!$("agree").checked) miss.push("accepting the beta terms");
+    var e = $("err");
+    if (miss.length) { e.textContent = "Please fill in: " + miss.join(", ") + "."; e.style.display = "block"; return false; }
+    e.style.display = "none"; return true;
+  }
+  $("form").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (!check()) return;
+    var subject = "Beta application – " + val("name") + " (" + val("daw") + ")";
+    window.location.href = "mailto:" + TO + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(text());
+    $("done").style.display = "block";
+  });
+  $("copy").addEventListener("click", function () {
+    if (!check()) return;
+    var t = "To: " + TO + "\n\n" + text(), b = $("copy");
+    function ok() { b.textContent = "Copied – paste it in an email or DM"; }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, function () { window.prompt("Copy this:", t); });
+    else window.prompt("Copy this:", t);
+  });
+})();
+</script>
+</body>
+</html>
