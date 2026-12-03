@@ -10,7 +10,7 @@ grep -q "000000-0000" index.html && fail "fyll i KGAB:s organisationsnummer i in
 command -v gh >/dev/null || brew install gh || fail "kunde inte installera GitHubs verktyg (gh)"
 gh auth status >/dev/null 2>&1 || gh auth login --web || fail "inloggningen på GitHub avbröts"
 [ -d .git ] || git init -q -b main
-git add index.html beta.html CNAME bohus-strip.jpg logo.png logo-160.png favicon.png && git commit -qm "gunerstudio.se" || true
+git add index.html beta.html robots.txt sitemap.xml og-image.jpg CNAME bohus-strip.jpg logo.png logo-160.png favicon.png && git commit -qm "gunerstudio.se" || true
 if ! git remote get-url origin >/dev/null 2>&1; then
     gh repo create gunerstudio-site --public --source . --push || fail "kunde inte skapa projektet på GitHub"
 else
