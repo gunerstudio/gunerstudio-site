@@ -1,0 +1,37 @@
+# Bohus Strip
+
+> Bohus Strip is an analog channel strip plugin (AU and VST3, macOS and Windows) by Gunér Studio, Fjällbacka, Sweden. It combines modules measured from real studio hardware with an AUTO engine that listens to a track, recognises the source and sets up gate, EQ, compressor, dynamic EQ, de-esser and colour – and learns from the user's own finished mixes. It is currently in public beta (version 0.32).
+
+## What it is
+
+- One window with a complete channel strip: preamp (drive, sheen, phase), gate/expander with sidechain filters, EQ in several hardware styles, compressor (VCA, diode, bus and FET styles), dynamic EQ, de-esser, colour stage, output with width and M/S.
+- Every module was measured switch position by switch position from studio hardware in a working studio in Fjällbacka, Sweden.
+- AUTO: press it and play about 15 seconds of the track. It detects the kind of source (vocal, guitar, bass, drums and more), sets up the chosen modules and keeps the level the same. With LEARN it saves the user's own settings as a starting point for that kind of source next time.
+- Runs entirely on the user's computer: no cloud, no account. Bought once, no subscription and no iLok; the licence works offline.
+- Optional AI control: with "Allow AI control" turned on, AI assistants that support MCP (for example Claude Desktop) can read the plugin's settings and meters, run AUTO and adjust parameters locally on the user's computer.
+
+## Typical uses
+
+- Getting a vocal, guitar, bass or drum track to a good starting point quickly, instead of building a chain of separate plugins.
+- Ducking only the low end of a bass when the kick hits (dynamic EQ with external sidechain).
+- Taming harsh "s" sounds (de-esser with listen mode) and lifting presence only when needed (dynamic EQ).
+
+## Formats and requirements
+
+- macOS 12 or later (Apple Silicon and Intel): AU and VST3. Signed and notarized.
+- Windows 10 or later (64-bit): VST3. Signed by Karl Gunér AB.
+- Pro Tools (AAX) support is in development.
+
+## Links
+
+- [Product page](https://gunerstudio.se/): overview, AUTO, sound examples
+- [Beta programme](https://gunerstudio.se/beta): apply to test Bohus Strip (applications close 10 January 2027)
+- [Mixing guides](https://gunerstudio.se/guides): practical guides
+  - [How to fix harsh vocals](https://gunerstudio.se/fix-harsh-vocals)
+  - [How to make room for the kick without turning the bass down](https://gunerstudio.se/duck-bass-under-kick)
+  - [A vocal chain starting point that works](https://gunerstudio.se/vocal-chain-starting-point)
+- Contact: karl@gunerstudio.se
+
+## Company
+
+Gunér Studio is the studio and product name of Karl Gunér AB (Sweden, org. no. 559415-4725), Råröd 2C, 457 41 Fjällbacka, Sweden.
