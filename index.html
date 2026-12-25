@@ -97,6 +97,7 @@
   .contact p { line-height:1.75; }
   footer { border-top:1px solid var(--line); padding:30px 0 44px; color:var(--muted); font-size:14px; }
 
+  @media (max-width:1060px) { nav a { margin-left:15px; } }
   @media (max-width:900px) {
     nav a:not(.pill) { display:none; }
     .hero { padding:48px 0 24px; }
@@ -169,6 +170,8 @@
   .abs .ab:first-child { grid-column:1/-1; }
   .ab { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:24px; }
   .ab h3 { margin:0 0 4px; } .ab p { color:var(--muted); font-size:15.5px; margin:0 0 16px; }
+  .soon h2 { text-wrap:balance; }
+  .soon .shot { display:block; width:100%; margin-bottom:28px; }
   .chap { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin:24px 0 0; }
   .chap button { font:inherit; font-weight:600; border-radius:999px; border:1px solid var(--line); background:#22262a; color:var(--ink); padding:9px 18px; cursor:pointer; }
   .chap button:hover { border-color:var(--amber); }
@@ -212,7 +215,7 @@
       <img src="logo-160.png" alt="" width="54" height="34">
       Gunér Studio
     </a>
-    <nav><a href="#video">Video</a><a href="#hear">Before/After</a><a href="#proof">Analog + AI</a><a href="#auto">AUTO</a><a href="#story">Story</a><a href="#tour">Tour</a><a class="pill" href="beta.html">Join the beta</a></nav>
+    <nav><a href="#video">Video</a><a href="#hear">Before/After</a><a href="#proof">Analog + AI</a><a href="#auto">AUTO</a><a href="#story">Story</a><a href="#tour">Tour</a><a href="#soon">Coming soon</a><a class="pill" href="beta.html">Join the beta</a></nav>
   </div>
 </header>
 
@@ -322,7 +325,7 @@
            och kopiera ett <div class="ab">. Ett exempel tas bort från sidan om någon av filerna saknas. -->
       <div class="abs">
         <div class="ab" data-a="audio/mix-before.mp3" data-b="audio/mix-after.mp3"><h3>Full mix</h3><p>All 30 Bohus Strips in the song, bypassed or on.</p></div>
-        <div class="ab" data-a="audio/vocal-before.mp3" data-b="audio/vocal-after.mp3"><h3>Vocal</h3><p>One Bohus Strip on the lead vocal. Reverb from Bohus Väderö in both.</p></div>
+        <div class="ab" data-a="audio/vocal-before.mp3" data-b="audio/vocal-after.mp3"><h3>Vocal</h3><p>One Bohus Strip on the lead vocal. Reverb from <a href="#soon">Bohus Väderö</a> in both.</p></div>
         <div class="ab" data-a="audio/drums-before.mp3" data-b="audio/drums-after.mp3"><h3>Drums</h3><p>Every Bohus Strip on the drum channels, drum bus and mix bus.</p></div>
         <div class="ab" data-a="audio/bass-before.mp3" data-b="audio/bass-after.mp3"><h3>Bass</h3><p>One Bohus Strip, on this track only.</p></div>
         <div class="ab" data-a="audio/piano-before.mp3" data-b="audio/piano-after.mp3"><h3>Piano</h3><p>One Bohus Strip, on this track only.</p></div>
@@ -591,6 +594,20 @@
   </section>
 
 
+  <section id="soon" class="soon">
+    <div class="wrap">
+      <div class="center">
+        <div class="eyebrow">Coming soon</div>
+        <h2>Bohus Väderö. A reverb you can walk around in.</h2>
+        <p class="lead">Drag the walls, the singer and the listener, and the sound follows. Or press AUTO: it listens to your track, picks the room and the delay, and ducks them under the voice.</p>
+      </div>
+      <img class="shot" src="img/bohus-vadero.jpg" width="1520" height="763" loading="lazy" alt="Bohus Väderö plugin window: a 3D room with the reverb drawn as a landscape, and controls for delay, room EQ and ducking">
+      <div class="abs">
+        <div class="ab" data-a="audio/reverb-before.mp3" data-b="audio/reverb-after.mp3" data-la="Dry" data-lb="With Väderö"><h3>Hear the room</h3><p>The vocal from Why, through Bohus Strip both times. Switch Bohus Väderö on and off.</p></div>
+      </div>
+    </div>
+  </section>
+
   <section id="contact">
     <div class="wrap contact">
       <div>
@@ -625,7 +642,7 @@
     a.addEventListener('error', bad); b.addEventListener('error', bad);
     build();
     function build() {
-      c.insertAdjacentHTML('beforeend', '<div class="ctl"><button class="pp" aria-label="Play">&#9654;</button><button class="bb on">Before</button><button class="aa">After</button></div><div class="bar"><i></i></div>');
+      c.insertAdjacentHTML('beforeend', '<div class="ctl"><button class="pp" aria-label="Play">&#9654;</button><button class="bb on">' + (c.dataset.la || 'Before') + '</button><button class="aa">' + (c.dataset.lb || 'After') + '</button></div><div class="bar"><i></i></div>');
       var pp = c.querySelector('.pp'), bb = c.querySelector('.bb'), aa = c.querySelector('.aa'), bar = c.querySelector('.bar i');
       all.push({ a: a, b: b, pp: pp });
       pp.onclick = function () {
