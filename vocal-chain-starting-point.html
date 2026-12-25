@@ -126,6 +126,51 @@
   .btn:hover { text-decoration: none; filter: brightness(1.08); }
   .more a { display: block; margin-bottom: 8px; }
   @media (max-width: 760px) { nav { display: none; } .hero { padding: 64px 0 40px; } }
+
+  /* ---- BOHUS STRIPS EGEN STIL: samma färger som startsidan ---- */
+  :root {
+    --bg:#182025; --panel:#26323a; --panel2:#12181c; --line:#0c1013; --ink:#f6f2e8; --muted:#b4c0c6;
+    --amber:#ffb95a; --amber-soft:rgba(255,185,90,.16);
+    --chassis:#1b1c1d; --cream1:#f8ecc0; --cream2:#e9d49a; --wood:#5b3a22; --woodDark:#3e2716;
+    --red:#c24a3d; --green:#4f9a63; --blue:#4a7fc1; --yellow:#d9b13b;
+  }
+  body { background:repeating-linear-gradient(0deg, rgba(255,255,255,.012) 0 1px, transparent 1px 3px), var(--bg); }
+  body::before, body::after { content:""; position:fixed; top:0; bottom:0; width:22px; z-index:20; background:linear-gradient(90deg,#74502f,var(--wood) 45%,var(--woodDark)); box-shadow:0 0 14px rgba(0,0,0,.55); pointer-events:none; }
+  body::before { left:0; } body::after { right:0; transform:scaleX(-1); }
+  .wrap { max-width:900px; padding:0 48px; } .wrap .wrap { padding:0; }
+  header { background:var(--chassis); border-bottom:1px solid #000; box-shadow:0 2px 12px rgba(0,0,0,.4); position:relative; z-index:2; }
+  header .wrap { max-width:1160px; } nav a { color:#c9c5ba; }
+  .hero { background:radial-gradient(ellipse 50% 90% at 78% 40%, rgba(106,125,138,.30), transparent 72%), linear-gradient(170deg,#1e282e,#182025 60%,#141b1f); }
+  .hero::after { display:none; }
+  .eyebrow { display:inline-flex; align-items:center; background:var(--chassis); color:var(--ink); letter-spacing:.12em; font-weight:700; line-height:1.3; padding:7px 14px 7px 0; border-radius:3px; box-shadow:0 1px 0 rgba(255,255,255,.12); }
+  .eyebrow::before { content:""; align-self:stretch; width:12px; margin:-7px 12px -7px 0; background:var(--tab,var(--red)); border-radius:3px 0 0 3px; flex:none; }
+  article .eyebrow { --tab:var(--blue); }
+  .deadline { background:linear-gradient(var(--cream1),var(--cream2)); color:#2a2118; border:1px solid #111; border-radius:4px; letter-spacing:.08em; }
+  section { border-top:1px solid rgba(0,0,0,.45); box-shadow:inset 0 1px 0 rgba(255,255,255,.07); }
+  article section:first-child { border-top:0; box-shadow:none; }
+  h3 { color:var(--cream1); letter-spacing:.1em; }
+  h2 a { color:var(--ink); } h2 a:hover { color:var(--cream1); }
+  .card, form {
+    border:1px solid var(--line); border-radius:6px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.16), inset 0 -1px 0 rgba(0,0,0,.35), 0 1px 0 rgba(0,0,0,.4);
+    background:
+      radial-gradient(circle at 11px 11px,#8b969c 0 1.4px,#4d5960 1.5px 3.4px,transparent 3.8px),
+      radial-gradient(circle at calc(100% - 11px) 11px,#8b969c 0 1.4px,#4d5960 1.5px 3.4px,transparent 3.8px),
+      radial-gradient(circle at 11px calc(100% - 11px),#8b969c 0 1.4px,#4d5960 1.5px 3.4px,transparent 3.8px),
+      radial-gradient(circle at calc(100% - 11px) calc(100% - 11px),#8b969c 0 1.4px,#4d5960 1.5px 3.4px,transparent 3.8px),
+      linear-gradient(#2d3a43,#232e35);
+  }
+  .card li::before { background:#ffcf7d; box-shadow:0 0 8px rgba(255,190,90,.7); }
+  .tip { border-radius:4px; border-left-color:var(--cream2); }
+  input[type=text], input[type=email], input[type=url], select, textarea { background:#0f1417; border-color:#3d4a52; border-radius:4px; }
+  input:focus, select:focus, textarea:focus { border-color:var(--cream2); box-shadow:0 0 0 2px rgba(248,236,192,.25); }
+  ::placeholder { color:#87949b; opacity:1; }
+  #done { border-radius:4px; }
+  .btn { border-radius:6px; background:linear-gradient(#ffd08a,#ffb04a); color:#20160a; box-shadow:0 0 22px rgba(255,176,74,.28), inset 0 1px 0 rgba(255,255,255,.55), 0 2px 0 rgba(0,0,0,.45); }
+  .btn.ghost { background:linear-gradient(#3a3d40,#232527); color:var(--ink); border:1px solid #111; box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 2px 0 rgba(0,0,0,.35); }
+  a:focus-visible, button:focus-visible { outline:3px solid var(--cream1); outline-offset:3px; }
+  footer { background:var(--chassis); border-top:1px solid #000; }
+  @media (max-width:900px) { body::before, body::after { width:8px; } .wrap { padding:0 24px; } }
 </style>
 </head>
 <body>
