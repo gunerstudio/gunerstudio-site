@@ -170,9 +170,14 @@
   .soon .play { width:84px; height:84px; border-radius:50%; background:var(--amber); color:#15120d; font-size:30px; display:flex; align-items:center; justify-content:center; padding-left:6px; margin-bottom:20px; box-shadow:0 0 0 12px rgba(242,165,65,.15); }
   .soon b { font-size:22px; margin-bottom:6px; } .soon span { color:var(--muted); max-width:460px; }
   .frame.has-video .soon { display:none; }
-  .abs { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .abs { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; max-width:960px; margin:0 auto; }
   .ab { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:24px; }
-  .ab h3 { margin:0 0 16px; }
+  .ab h3 { margin:0 0 4px; } .ab p { color:var(--muted); font-size:15.5px; margin:0 0 16px; }
+  .chap { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin:24px 0 0; }
+  .chap button { font:inherit; font-weight:600; border-radius:999px; border:1px solid var(--line); background:#22262a; color:var(--ink); padding:9px 18px; cursor:pointer; }
+  .chap button:hover { border-color:var(--amber); }
+  .tryit { text-align:center; font-size:21px; font-weight:600; margin:56px 0 20px; }
+  .songcred { text-align:center; color:var(--muted); font-size:14.5px; margin-top:20px; }
   .ab .ctl { display:flex; gap:10px; align-items:center; }
   .ab button { font:inherit; font-weight:700; border-radius:999px; border:1px solid var(--line); background:#22262a; color:var(--ink); padding:9px 16px; cursor:pointer; }
   .ab button.pp { width:44px; height:44px; padding:0; border-radius:50%; background:var(--amber); color:#15120d; border:0; }
@@ -211,7 +216,7 @@
       <img src="logo-160.png" alt="" width="54" height="34">
       Gunér Studio
     </a>
-    <nav><a href="#video">Video</a><a href="#proof">Analog + AI</a><a href="#auto">AUTO</a><a href="#story">Story</a><a href="#tour">Tour</a><a class="pill" href="beta.html">Join the beta</a></nav>
+    <nav><a href="#video">Video</a><a href="#hear">Before/After</a><a href="#proof">Analog + AI</a><a href="#auto">AUTO</a><a href="#story">Story</a><a href="#tour">Tour</a><a class="pill" href="beta.html">Join the beta</a></nav>
   </div>
 </header>
 
@@ -304,20 +309,31 @@
   </section>
 
 
-  <section id="hear" class="hear" hidden>
+  <section id="hear" class="hear">
     <div class="wrap">
       <div class="center">
         <div class="eyebrow">Hear it</div>
         <h2>Flip between before and after.</h2>
         <p class="lead">Same recording, same level. Press play, then switch – the difference is all Bohus Strip.</p>
       </div>
-      <!-- LJUDEXEMPEL: lägg filerna i audio/ – t.ex. audio/vocal-before.mp3 och audio/vocal-after.mp3.
-           Ett exempel visas bara om båda filerna finns. Lägg till fler genom att kopiera ett <div class="ab">. -->
-      <div class="abs">
-        <div class="ab" data-a="audio/vocal-before.mp3" data-b="audio/vocal-after.mp3"><h3>Vocal</h3></div>
-        <div class="ab" data-a="audio/drums-before.mp3" data-b="audio/drums-after.mp3"><h3>Drums</h3></div>
-        <div class="ab" data-a="audio/bass-before.mp3" data-b="audio/bass-after.mp3"><h3>Bass</h3></div>
+      <div class="frame">
+        <video id="abvideo" controls playsinline preload="metadata" poster="video/before-after.jpg">
+          <source src="video/before-after.mp4" type="video/mp4">
+        </video>
       </div>
+      <div class="chap" aria-label="Jump to">
+        <button data-t="0">Full mix</button><button data-t="35">Drums</button><button data-t="60">Bass</button><button data-t="85">Piano</button>
+      </div>
+      <p class="tryit">Or flip it yourself:</p>
+      <!-- LJUDEXEMPEL: lägg filerna i audio/, t.ex. audio/vocal-before.mp3 och audio/vocal-after.mp3,
+           och kopiera ett <div class="ab">. Ett exempel tas bort från sidan om någon av filerna saknas. -->
+      <div class="abs">
+        <div class="ab" data-a="audio/mix-before.mp3" data-b="audio/mix-after.mp3"><h3>Full mix</h3><p>All 30 Bohus Strips in the song, bypassed or on.</p></div>
+        <div class="ab" data-a="audio/drums-before.mp3" data-b="audio/drums-after.mp3"><h3>Drums</h3><p>Every Bohus Strip on the drum channels, drum bus and mix bus.</p></div>
+        <div class="ab" data-a="audio/bass-before.mp3" data-b="audio/bass-after.mp3"><h3>Bass</h3><p>One Bohus Strip, on this track only.</p></div>
+        <div class="ab" data-a="audio/piano-before.mp3" data-b="audio/piano-after.mp3"><h3>Piano</h3><p>One Bohus Strip, on this track only.</p></div>
+      </div>
+      <p class="songcred">Song: Stronger Than Goodbye</p>
     </div>
   </section>
 
@@ -610,21 +626,22 @@
 })();
 // Före/efter: båda spåren spelar samtidigt, knapparna växlar vilket som hörs
 (function () {
-  var cards = document.querySelectorAll('.ab'), shown = 0, pending = cards.length, all = [];
-  function done() { if (--pending === 0 && shown > 0) document.getElementById('hear').hidden = false; }
+  var cards = document.querySelectorAll('.ab'), all = [], vid = document.getElementById('abvideo');
+  function stopAll(but) { all.forEach(function (o) { if (o.a !== but) { o.a.pause(); o.b.pause(); o.pp.innerHTML = '&#9654;'; } }); }
+  vid.addEventListener('play', function () { stopAll(null); });
+  document.querySelectorAll('.chap button').forEach(function (k) { k.onclick = function () { vid.currentTime = +k.dataset.t; vid.play(); }; });
   cards.forEach(function (c) {
-    var a = new Audio(c.dataset.a), b = new Audio(c.dataset.b), ok = 0, failed = false;
+    var a = new Audio(c.dataset.a), b = new Audio(c.dataset.b);
     a.preload = b.preload = 'metadata'; b.muted = true; a.loop = b.loop = true;
-    function bad() { if (!failed) { failed = true; c.remove(); done(); } }
-    function good() { if (++ok === 2 && !failed) { build(); shown++; done(); } }
+    function bad() { a.pause(); b.pause(); c.remove(); }
     a.addEventListener('error', bad); b.addEventListener('error', bad);
-    a.addEventListener('loadedmetadata', good); b.addEventListener('loadedmetadata', good);
+    build();
     function build() {
       c.insertAdjacentHTML('beforeend', '<div class="ctl"><button class="pp" aria-label="Play">&#9654;</button><button class="bb on">Before</button><button class="aa">After</button></div><div class="bar"><i></i></div>');
       var pp = c.querySelector('.pp'), bb = c.querySelector('.bb'), aa = c.querySelector('.aa'), bar = c.querySelector('.bar i');
       all.push({ a: a, b: b, pp: pp });
       pp.onclick = function () {
-        if (a.paused) { all.forEach(function (o) { if (o.a !== a) { o.a.pause(); o.b.pause(); o.pp.innerHTML = '&#9654;'; } });
+        if (a.paused) { vid.pause(); stopAll(a);
                         b.currentTime = a.currentTime; a.play(); b.play(); pp.innerHTML = '&#10074;&#10074;'; }
         else { a.pause(); b.pause(); pp.innerHTML = '&#9654;'; }
       };
