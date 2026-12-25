@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bohus Väderö – a reverb you build by hand | Coming soon from Gunér Studio</title>
+<meta name="description" content="Bohus Väderö is a reverb and delay plugin where you build the room, drag the sound around in it and hear the space follow. In development at Gunér Studio. Get told when it is ready, or ask to beta test.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="canonical" href="https://gunerstudio.se/vadero">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gunér Studio">
+<meta property="og:title" content="Bohus Väderö – coming soon">
+<meta property="og:description" content="Build the room. Drag the sound. A reverb and delay plugin in development at Gunér Studio.">
+<meta property="og:url" content="https://gunerstudio.se/vadero">
+<meta property="og:image" content="https://gunerstudio.se/img/vadero/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root { --bg:#111315; --panel:#1a1d21; --line:#2a2f35; --ink:#e9e4da; --muted:#a39e95; --amber:#f2a541; --plasma:#ff8a4a; }
+  * { box-sizing:border-box; margin:0; padding:0; min-width:0; }
+  [hidden] { display:none !important; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--bg); color:var(--ink); font:17px/1.6 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif; overflow-x:clip; }
+  a { color:var(--amber); text-decoration:none; } a:hover { text-decoration:underline; }
+  :focus-visible { outline:2px solid var(--amber); outline-offset:3px; }
+  img { display:block; width:100%; height:auto; }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 28px; }
+
+  header { border-bottom:1px solid var(--line); }
+  header .wrap { display:flex; align-items:center; justify-content:space-between; height:68px; }
+  .mark { display:flex; align-items:center; gap:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; font-size:15px; color:var(--ink); white-space:nowrap; }
+  .mark:hover { text-decoration:none; } .mark img { height:32px; width:auto; }
+  nav a { color:var(--muted); margin-left:26px; font-size:15px; } nav a:hover { color:var(--ink); text-decoration:none; }
+
+  .hero { background:#080605; padding:64px 0 0; border-bottom:1px solid var(--line); }
+  .soon { color:var(--plasma); font-weight:600; }
+  h1 { font-size:clamp(38px,5.4vw,62px); line-height:1.05; letter-spacing:-.025em; font-weight:750; margin:10px 0 18px; max-width:15em; }
+  h2 { font-size:clamp(28px,3.6vw,40px); line-height:1.12; letter-spacing:-.02em; margin-bottom:16px; }
+  h3 { font-size:21px; letter-spacing:-.01em; margin-bottom:6px; }
+  .lead { font-size:20px; color:var(--muted); max-width:620px; }
+  .cta { display:flex; flex-wrap:wrap; align-items:center; gap:14px 22px; margin-top:28px; }
+  .cta span { color:var(--muted); font-size:15px; }
+  .btn { display:inline-block; background:var(--amber); color:#15120d; font:inherit; font-size:16px; font-weight:700; line-height:1.4; padding:13px 28px; border-radius:999px; border:0; cursor:pointer; }
+  .btn:hover { text-decoration:none; filter:brightness(1.08); } .btn:disabled { opacity:.6; cursor:default; }
+  .shot { margin:48px auto 0; max-width:1240px; padding:0 28px; }
+  .shot img { border-radius:12px 12px 0 0; }
+
+  section { padding:92px 0; }
+  section + section { border-top:1px solid var(--line); }
+  .rooms { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:44px; }
+  figure img { border-radius:12px; background:#080605; }
+  figcaption { color:var(--muted); font-size:15.5px; margin-top:12px; line-height:1.5; } figcaption b { display:block; color:var(--ink); font-size:18px; }
+  .two { display:grid; grid-template-columns:1fr 1.15fr; gap:56px; align-items:center; }
+  .two p, .three p { color:var(--muted); }
+  .two p + p { margin-top:14px; }
+  .two img { border-radius:12px; }
+  .stack { display:grid; gap:14px; }
+  .three { display:grid; grid-template-columns:repeat(3,1fr); gap:36px; margin-top:56px; }
+  .three p { font-size:16px; }
+
+  .join { background:#17110c; }
+  .join .grid { display:grid; grid-template-columns:.85fr 1.15fr; gap:56px; align-items:start; }
+  .join .grid > div p { color:var(--muted); margin-bottom:14px; }
+  form { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:30px; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:0 18px; }
+  label { display:block; font-size:15px; color:var(--muted); margin-bottom:6px; } .field { margin-bottom:18px; }
+  input[type=text], input[type=email], select { width:100%; min-height:48px; background:#0e1012; border:1px solid #3b4149; border-radius:9px; color:var(--ink); font:inherit; font-size:16px; padding:10px 13px; }
+  .check { display:flex; gap:12px; align-items:flex-start; font-size:16px; color:var(--ink); margin:4px 0 22px; cursor:pointer; }
+  .check input { width:20px; height:20px; margin-top:3px; accent-color:var(--amber); flex:none; }
+  .check small { display:block; color:var(--muted); font-size:14.5px; }
+  .note { font-size:14.5px; color:var(--muted); margin-top:16px; }
+  #err { color:#f0937f; margin-top:16px; } #done { margin-top:16px; }
+  footer { border-top:1px solid var(--line); padding:30px 0 44px; color:var(--muted); font-size:14px; }
+
+  @media (max-width:900px) {
+    .rooms { grid-template-columns:1fr 1fr; }
+    .two, .join .grid { grid-template-columns:1fr; gap:32px; }
+    .three { grid-template-columns:1fr; gap:26px; }
+    section { padding:64px 0; }
+  }
+  @media (max-width:600px) {
+    .wrap { padding:0 20px; } .hero { padding-top:44px; }
+    header nav a:not(:last-child) { display:none; }
+    .mark { font-size:13px; letter-spacing:.1em; } nav a { margin-left:12px; }
+    /* on a phone: show the room itself, not the whole tiny window */
+    .shot { padding:0; margin-top:36px; overflow:hidden; } .shot img { border-radius:0; aspect-ratio:1/1; object-fit:cover; object-position:31% 0; }
+    .row { grid-template-columns:1fr; } form { padding:22px; }
+  }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+
+  /* ---- BOHUS STRIPS EGEN STIL: samma färger som startsidan ---- */
+  :root {
+    --bg:#182025; --panel:#26323a; --panel2:#12181c; --line:#0c1013; --ink:#f6f2e8; --muted:#b4c0c6;
+    --amber:#ffb95a; --amber-soft:rgba(255,185,90,.16);
+    --chassis:#1b1c1d; --cream1:#f8ecc0; --cream2:#e9d49a; --wood:#5b3a22; --woodDark:#3e2716;
+    --red:#c24a3d; --green:#4f9a63; --blue:#4a7fc1; --yellow:#d9b13b;
+  }
+  body { background:repeating-linear-gradient(0deg, rgba(255,255,255,.012) 0 1px, transparent 1px 3px), var(--bg); }
+  body::before, body::after { content:""; position:fixed; top:0; bottom:0; width:22px; z-index:20; background:linear-gradient(90deg,#74502f,var(--wood) 45%,var(--woodDark)); box-shadow:0 0 14px rgba(0,0,0,.55); pointer-events:none; }
+  body::before { left:0; } body::after { right:0; transform:scaleX(-1); }
+  .wrap { max-width:1160px; padding:0 48px; } .wrap .wrap { padding:0; }
+  header { background:var(--chassis); border-bottom:1px solid #000; box-shadow:0 2px 12px rgba(0,0,0,.4); position:relative; z-index:2; }
+  header .wrap { max-width:1160px; } nav a { color:#c9c5ba; }
+  .hero { background:radial-gradient(ellipse 50% 90% at 78% 40%, rgba(106,125,138,.30), transparent 72%), linear-gradient(170deg,#1e282e,#182025 60%,#141b1f); }
+  .eyebrow { display:inline-flex; align-items:center; background:var(--chassis); color:var(--ink); letter-spacing:.12em; font-weight:700; line-height:1.3; padding:7px 14px 7px 0; border-radius:3px; box-shadow:0 1px 0 rgba(255,255,255,.12); }
+  .eyebrow::before { content:""; align-self:stretch; width:12px; margin:-7px 12px -7px 0; background:var(--tab,var(--red)); border-radius:3px 0 0 3px; flex:none; }
+  section { border-top:1px solid rgba(0,0,0,.45); box-shadow:inset 0 1px 0 rgba(255,255,255,.07); }
+  .ab, form {
+    border:1px solid var(--line); border-radius:6px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.16), inset 0 -1px 0 rgba(0,0,0,.35), 0 1px 0 rgba(0,0,0,.4);
+    background:
+      radial-gradient(circle at 11px 11px,#8b969c 0 1.4px,#4d5960 1.5px 3.4px,transparent 3.8px),
+      radial-gradient(circle at calc(100% - 11px) 11px,#8b969c 0 1.4px,#4d5960 1.5px 3.4px,transparent 3.8px),
+      radial-gradient(circle at 11px calc(100% - 11px),#8b969c 0 1.4px,#4d5960 1.5px 3.4px,transparent 3.8px),
+      radial-gradient(circle at calc(100% - 11px) calc(100% - 11px),#8b969c 0 1.4px,#4d5960 1.5px 3.4px,transparent 3.8px),
+      linear-gradient(#2d3a43,#232e35);
+  }
+  input[type=text], input[type=email], input[type=url], select, textarea { background:#0f1417; border-color:#3d4a52; border-radius:4px; }
+  input:focus, select:focus, textarea:focus { border-color:var(--cream2); box-shadow:0 0 0 2px rgba(248,236,192,.25); }
+  ::placeholder { color:#87949b; opacity:1; }
+  .btn { border-radius:6px; background:linear-gradient(#ffd08a,#ffb04a); color:#20160a; box-shadow:0 0 22px rgba(255,176,74,.28), inset 0 1px 0 rgba(255,255,255,.55), 0 2px 0 rgba(0,0,0,.45); }
+  .btn.ghost { background:linear-gradient(#3a3d40,#232527); color:var(--ink); border:1px solid #111; box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 2px 0 rgba(0,0,0,.35); }
+  a:focus-visible, button:focus-visible { outline:3px solid var(--cream1); outline-offset:3px; }
+  footer { background:var(--chassis); border-top:1px solid #000; }
+  @media (max-width:900px) { body::before, body::after { width:8px; } .wrap { padding:0 24px; } }
+
+  .shot { max-width:1256px; padding:0 48px; } .shot img { box-shadow:0 -6px 60px rgba(0,0,0,.45); }
+  .join { background:linear-gradient(90deg,rgba(0,0,0,.28),transparent 30% 70%,rgba(0,0,0,.28)), repeating-linear-gradient(2deg,rgba(0,0,0,.10) 0 2px,transparent 2px 9px), linear-gradient(#6b4529,var(--woodDark)); }
+  .join .grid > div p { color:#eadfce; }
+  .hear { --tab:var(--blue); }
+  .ab { padding:26px 28px; } .ab p { color:var(--muted); margin:4px 0 18px; }
+  .ab .ctl { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+  .ab button { font:inherit; font-size:16px; font-weight:700; min-height:44px; padding:9px 16px; cursor:pointer; border-radius:6px; background:linear-gradient(#3a3d40,#232527); color:var(--ink); border:1px solid #111; box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 2px 0 rgba(0,0,0,.35); }
+  .ab button.on { background:linear-gradient(var(--cream1),var(--cream2)); color:#2a2118; box-shadow:0 0 16px rgba(248,236,192,.35), inset 0 1px 0 #fff; }
+  .ab button.pp { width:46px; height:46px; padding:0; background:radial-gradient(circle at 40% 32%,#f3f3f3,#a5aaad 58%,#5b6064); color:#1b1c1d; border-radius:50%; border:0; box-shadow:0 0 0 3px #26292b, 0 3px 8px rgba(0,0,0,.5); }
+  .ab .bar { height:4px; background:var(--line); border-radius:2px; margin-top:20px; overflow:hidden; } .ab .bar i { display:block; height:100%; width:0; background:var(--amber); }
+  @media (max-width:600px) { .shot { padding:0; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="mark" href="index.html" aria-label="Gunér Studio – home"><img src="logo-160.png" alt="" width="54" height="34">Gunér Studio</a>
+    <nav><a href="index.html">Bohus Strip</a><a href="beta.html">Strip beta</a><a href="#hear">Listen</a><a href="#join">Get told</a></nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Bohus Väderö · Coming soon</div>
+      <h1>Build the room. Then move the sound around in it.</h1>
+      <p class="lead">Bohus Väderö is a reverb and delay in one window. Drag the walls, pick what they're made of, and put your track where you want it to stand. The reverb follows.</p>
+      <div class="cta"><a class="btn" href="#join">Tell me when it's ready</a><span>Mac first, as AU and VST3</span></div>
+    </div>
+    <div class="shot"><img src="img/vadero/vadero.jpg" width="2000" height="1004" alt="The Bohus Väderö window: a glowing wireframe room with a ball for the sound source and a listener, above a landscape of dots showing the reverb"></div>
+  </div>
+
+  <section id="hear">
+    <div class="wrap two">
+      <div>
+        <h2>Hear the room.</h2>
+        <p>Press play, then switch Väderö on and off while the singer sings.</p>
+      </div>
+      <div class="ab" data-a="audio/reverb-before.mp3" data-b="audio/reverb-after.mp3" data-la="Dry" data-lb="With Väderö"><h3>Lead vocal</h3><p>From the song Why, through Bohus Strip both times.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>From a small studio to a forest.</h2>
+      <p class="lead">Walls of wood, stone, tile or fabric. Boxes, pentagons, spheres and domes. And a few places no studio could ever build.</p>
+      <div class="rooms">
+        <figure><img src="img/vadero/taj.jpg" width="900" height="675" loading="lazy" alt="A domed room drawn in glowing lines"><figcaption><b>Taj Mahal</b>A dome of polished stone that rings for almost half a minute.</figcaption></figure>
+        <figure><img src="img/vadero/forest.jpg" width="900" height="675" loading="lazy" alt="A forest of glowing wireframe trees"><figcaption><b>Forest</b>No walls at all. The sound scatters off the tree trunks.</figcaption></figure>
+        <figure><img src="img/vadero/mountain.jpg" width="900" height="675" loading="lazy" alt="Jagged mountain walls around an open valley"><figcaption><b>Mountain</b>A valley with real, late echoes from rough rock.</figcaption></figure>
+        <figure><img src="img/vadero/water.jpg" width="900" height="675" loading="lazy" alt="A room with walls and floor of water"><figcaption><b>Water</b>Falling walls, a still floor and a faint shimmer.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap two">
+      <div>
+        <h2>Put the whole band in the same room.</h2>
+        <p>Turn on Shared Room and every track with Väderö on it moves into one space. Each track keeps its own ball, in its own colour. Push the snare back, bring the vocal forward, all from one window.</p>
+        <p>A sound can move, too. It can step closer while the singer sings and drift away in the pauses, or follow a path you draw, in time with the song.</p>
+      </div>
+      <img src="img/vadero/shared.jpg" width="1100" height="577" loading="lazy" alt="One room with three coloured balls: lead vocal, snare and guitar">
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="two">
+        <div>
+          <h2>Big reverb that stays out of the way.</h2>
+          <p>The built-in ducker holds the reverb down while the track plays and lets it bloom in the gaps. It's the same VCA compressor as in Bohus Strip, measured from real studio hardware. So is the EQ on the room.</p>
+        </div>
+        <div class="stack">
+          <img src="img/vadero/duck.jpg" width="1084" height="308" loading="lazy" alt="Duck and gate controls with a gain reduction meter, and the output section">
+        </div>
+      </div>
+      <div class="three">
+        <div><h3>Tape-style echo</h3><p>Synced or tapped, side by side with the reverb or feeding into it.</p></div>
+        <div><h3>Plate and spring</h3><p>Choose the metal of the plate, from steel to gold, or how much the spring drips.</p></div>
+        <div><h3>AUTO</h3><p>Play the track and get a starting point: a room, a place in it, and a tail that fits the tempo.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="join" class="join">
+    <div class="wrap grid">
+      <div>
+        <h2>Be there when it opens.</h2>
+        <p>Väderö is running in my own sessions now, and I'm still working on the sound. Leave your email and I'll write to you when it's ready.</p>
+        <p>Want to help me get it there? Tick the box and I'll get in touch when I'm choosing beta testers.</p>
+        <p>Karl Gunér, Fjällbacka</p>
+      </div>
+      <form id="form" novalidate>
+        <div class="row">
+          <div class="field"><label for="name">Name</label><input id="name" type="text" autocomplete="name" required></div>
+          <div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="email" required></div>
+        </div>
+        <label class="check"><input id="beta" type="checkbox"><span>I'd like to beta test Väderö<small>The first test version is for Mac only.</small></span></label>
+        <div class="row" id="more" hidden>
+          <div class="field"><label for="os">Computer</label><select id="os"><option value="">Choose…</option><option>Mac – Apple Silicon</option><option>Mac – Intel</option><option>Windows</option><option>Both Mac and Windows</option></select></div>
+          <div class="field"><label for="daw">DAW</label><input id="daw" type="text" placeholder="e.g. Logic Pro, Cubase"></div>
+        </div>
+        <div style="position:absolute;left:-9999px" aria-hidden="true"><label for="website">Leave empty</label><input id="website" type="text" tabindex="-1" autocomplete="off"></div>
+        <button class="btn" type="submit">Put me on the list</button>
+        <p id="err" role="alert" hidden></p>
+        <p id="done" role="status" hidden></p>
+        <p class="note">Your details are stored by Karl Gunér AB (in Google Sheets) and used only for news about the Väderö launch and beta. Never sold or shared. Email <a href="mailto:karl@gunerstudio.se">karl@gunerstudio.se</a> and I'll delete them.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© 2026 Karl Gunér AB · Gunér Studio · <a href="index.html">Bohus Strip</a> · <a href="guides.html">Mixing guides</a> · <a href="mailto:karl@gunerstudio.se">karl@gunerstudio.se</a></div></footer>
+
+<script>
+// Före/efter: båda spåren spelar samtidigt, knapparna växlar vilket som hörs
+(function () {
+  var cards = document.querySelectorAll('.ab'), all = [], vids = document.querySelectorAll('.frame video');
+  function stopAll(but) { all.forEach(function (o) { if (o.a !== but) { o.a.pause(); o.b.pause(); o.pp.innerHTML = '&#9654;'; } }); }
+  function stopVids(but) { vids.forEach(function (v) { if (v !== but) v.pause(); }); }
+  vids.forEach(function (v) { v.addEventListener('play', function () { stopAll(null); stopVids(v); }); });
+  document.querySelectorAll('.chap button').forEach(function (k) { k.onclick = function () { var v = document.getElementById(k.dataset.v); v.currentTime = +k.dataset.t; v.play(); }; });
+  cards.forEach(function (c) {
+    var a = new Audio(c.dataset.a), b = new Audio(c.dataset.b);
+    a.preload = b.preload = 'metadata'; b.muted = true; a.loop = b.loop = true;
+    function bad() { a.pause(); b.pause(); c.remove(); }
+    a.addEventListener('error', bad); b.addEventListener('error', bad);
+    build();
+    function build() {
+      c.insertAdjacentHTML('beforeend', '<div class="ctl"><button class="pp" aria-label="Play">&#9654;</button><button class="bb on">' + (c.dataset.la || 'Before') + '</button><button class="aa">' + (c.dataset.lb || 'After') + '</button></div><div class="bar"><i></i></div>');
+      var pp = c.querySelector('.pp'), bb = c.querySelector('.bb'), aa = c.querySelector('.aa'), bar = c.querySelector('.bar i');
+      all.push({ a: a, b: b, pp: pp });
+      pp.onclick = function () {
+        if (a.paused) { stopVids(null); stopAll(a);
+                        b.currentTime = a.currentTime; a.play(); b.play(); pp.innerHTML = '&#10074;&#10074;'; }
+        else { a.pause(); b.pause(); pp.innerHTML = '&#9654;'; }
+      };
+      bb.onclick = function () { a.muted = false; b.muted = true; bb.classList.add('on'); aa.classList.remove('on'); };
+      aa.onclick = function () { a.muted = true; b.muted = false; aa.classList.add('on'); bb.classList.remove('on'); };
+      a.addEventListener('timeupdate', function () { if (a.duration) bar.style.width = (100 * a.currentTime / a.duration) + '%';
+                                                     if (Math.abs(b.currentTime - a.currentTime) > 0.05) b.currentTime = a.currentTime; });
+    }
+  });
+})();
+</script>
+<script>
+(function () {
+  var TO = "karl@gunerstudio.se";
+  // Apps Script web app URL (…/exec), the same as in beta.html. Needs the Code.gs that knows product=vadero:
+  // an older script files everyone as a Bohus Strip beta applicant. Empty = opens the visitor's mail app instead.
+  var ENDPOINT = "https://script.google.com/macros/s/AKfycbzF9Mj_8fLMYqCeSrLLGAnyTyJqnthiiX5q6X8onrjPbqU3HLhN-S1xK2rm7K4k7u7cBg/exec";
+  var $ = function (id) { return document.getElementById(id); };
+  function val(id) { return ($(id).value || "").trim(); }
+  function show(id, t) { $(id).textContent = t; $(id).hidden = !t; }
+  function sync() { $("more").hidden = !$("beta").checked; }
+  $("beta").addEventListener("change", sync); sync();
+
+  $("form").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var beta = $("beta").checked, miss = [];
+    if (!val("name")) miss.push("your name");
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val("email"))) miss.push("a valid email");
+    if (beta && !val("os")) miss.push("your computer");
+    if (beta && !val("daw")) miss.push("your DAW");
+    show("done", ""); show("err", miss.length ? "Please fill in " + miss.join(", ") + "." : "");
+    if (miss.length) return;
+
+    if (!ENDPOINT) {
+      var text = "Name: " + val("name") + "\nEmail: " + val("email") + "\nBeta test: " + (beta ? "yes\nComputer: " + val("os") + "\nDAW: " + val("daw") : "no");
+      window.location.href = "mailto:" + TO + "?subject=" + encodeURIComponent("Bohus Väderö – put me on the list") + "&body=" + encodeURIComponent(text);
+      show("done", "Your mail app should open with a message to " + TO + ". Press send there and you're on the list.");
+      return;
+    }
+    var btn = $("form").querySelector("button"), body = new URLSearchParams();
+    btn.disabled = true; btn.textContent = "Sending…";
+    body.append("product", "vadero"); body.append("beta", beta ? "yes" : "no");
+    ["name", "email", "website"].forEach(function (k) { body.append(k, val(k)); });
+    ["os", "daw"].forEach(function (k) { body.append(k, beta ? val(k) : ""); });
+    fetch(ENDPOINT, { method: "POST", mode: "no-cors", body: body }).then(function () {
+      btn.textContent = "Sent";
+      show("done", "Thank you. A confirmation is on its way to your inbox. If it isn't there within an hour, check the spam folder or write to " + TO + ".");
+    }, function () {
+      btn.disabled = false; btn.textContent = "Put me on the list";
+      show("err", "Could not send right now. Try again, or write to " + TO + ".");
+    });
+  });
+})();
+</script>
+</body>
+</html>
