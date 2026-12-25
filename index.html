@@ -166,6 +166,7 @@
            box-shadow:0 40px 100px rgba(0,0,0,.55),0 0 0 1px var(--line); }
   .frame video { width:100%; height:100%; display:block; background:#000; }
   .abs { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; max-width:960px; margin:0 auto; }
+  .abs .ab:first-child { grid-column:1/-1; }
   .ab { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:24px; }
   .ab h3 { margin:0 0 4px; } .ab p { color:var(--muted); font-size:15.5px; margin:0 0 16px; }
   .chap { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin:24px 0 0; }
@@ -251,7 +252,7 @@
         </video>
       </div>
       <div class="chap" aria-label="Jump to">
-        <button data-v="demo" data-t="0">Drums</button><button data-v="demo" data-t="37">Bass</button><button data-v="demo" data-t="62">Piano</button>
+        <button data-v="demo" data-t="0">Drums</button><button data-v="demo" data-t="37">Bass</button><button data-v="demo" data-t="62">Piano</button><button data-v="demo" data-t="87">Vocal + reverb</button>
       </div>
     </div>
   </section>
@@ -314,18 +315,19 @@
         </video>
       </div>
       <div class="chap" aria-label="Jump to">
-        <button data-v="abvideo" data-t="0">Full mix</button><button data-v="abvideo" data-t="35">Drums</button><button data-v="abvideo" data-t="60">Bass</button><button data-v="abvideo" data-t="85">Piano</button>
+        <button data-v="abvideo" data-t="0">Full mix</button><button data-v="abvideo" data-t="35">Drums</button><button data-v="abvideo" data-t="60">Bass</button><button data-v="abvideo" data-t="85">Piano</button><button data-v="abvideo" data-t="110">Vocal</button>
       </div>
       <p class="tryit">Or flip it yourself:</p>
       <!-- LJUDEXEMPEL: lägg filerna i audio/, t.ex. audio/vocal-before.mp3 och audio/vocal-after.mp3,
            och kopiera ett <div class="ab">. Ett exempel tas bort från sidan om någon av filerna saknas. -->
       <div class="abs">
         <div class="ab" data-a="audio/mix-before.mp3" data-b="audio/mix-after.mp3"><h3>Full mix</h3><p>All 30 Bohus Strips in the song, bypassed or on.</p></div>
+        <div class="ab" data-a="audio/vocal-before.mp3" data-b="audio/vocal-after.mp3"><h3>Vocal</h3><p>One Bohus Strip on the lead vocal. Reverb from Bohus Väderö in both.</p></div>
         <div class="ab" data-a="audio/drums-before.mp3" data-b="audio/drums-after.mp3"><h3>Drums</h3><p>Every Bohus Strip on the drum channels, drum bus and mix bus.</p></div>
         <div class="ab" data-a="audio/bass-before.mp3" data-b="audio/bass-after.mp3"><h3>Bass</h3><p>One Bohus Strip, on this track only.</p></div>
         <div class="ab" data-a="audio/piano-before.mp3" data-b="audio/piano-after.mp3"><h3>Piano</h3><p>One Bohus Strip, on this track only.</p></div>
       </div>
-      <p class="songcred">Song: Stronger Than Goodbye</p>
+      <p class="songcred">Song: Stronger Than Goodbye. Vocal from Why.</p>
     </div>
   </section>
 
