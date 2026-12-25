@@ -165,11 +165,6 @@
   .frame { position:relative; aspect-ratio:16/9; max-width:960px; margin:0 auto; border-radius:18px; overflow:hidden; background:#0c0d0f;
            box-shadow:0 40px 100px rgba(0,0,0,.55),0 0 0 1px var(--line); }
   .frame video { width:100%; height:100%; display:block; background:#000; }
-  .soon { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:30px;
-          background:linear-gradient(rgba(12,13,15,.72),rgba(12,13,15,.86)), url(bohus-strip.jpg) center/cover; }
-  .soon .play { width:84px; height:84px; border-radius:50%; background:var(--amber); color:#15120d; font-size:30px; display:flex; align-items:center; justify-content:center; padding-left:6px; margin-bottom:20px; box-shadow:0 0 0 12px rgba(242,165,65,.15); }
-  .soon b { font-size:22px; margin-bottom:6px; } .soon span { color:var(--muted); max-width:460px; }
-  .frame.has-video .soon { display:none; }
   .abs { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; max-width:960px; margin:0 auto; }
   .ab { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:24px; }
   .ab h3 { margin:0 0 4px; } .ab p { color:var(--muted); font-size:15.5px; margin:0 0 16px; }
@@ -249,17 +244,14 @@
         <div class="eyebrow">See it</div>
         <h2>From a dry track to a finished sound – in one press.</h2>
       </div>
-      <!-- VIDEO: lägg filen som video/auto-demo.mp4 (och gärna en bild som video/auto-demo.jpg).
-           Vill du hellre använda YouTube: ersätt <video> nedan med YouTubes inbäddningskod (iframe). -->
-      <div class="frame" id="vframe">
+      <!-- VIDEO: video/auto-demo.mp4 med stillbilden video/auto-demo.jpg -->
+      <div class="frame">
         <video id="demo" controls playsinline preload="metadata" poster="video/auto-demo.jpg">
           <source src="video/auto-demo.mp4" type="video/mp4">
         </video>
-        <div class="soon" id="vsoon">
-          <div class="play">&#9654;</div>
-          <b>Video coming soon</b>
-          <span>A dry vocal, one press of AUTO – and the sound you'd have spent twenty minutes on.</span>
-        </div>
+      </div>
+      <div class="chap" aria-label="Jump to">
+        <button data-v="demo" data-t="0">Drums</button><button data-v="demo" data-t="37">Bass</button><button data-v="demo" data-t="62">Piano</button>
       </div>
     </div>
   </section>
@@ -322,7 +314,7 @@
         </video>
       </div>
       <div class="chap" aria-label="Jump to">
-        <button data-t="0">Full mix</button><button data-t="35">Drums</button><button data-t="60">Bass</button><button data-t="85">Piano</button>
+        <button data-v="abvideo" data-t="0">Full mix</button><button data-v="abvideo" data-t="35">Drums</button><button data-v="abvideo" data-t="60">Bass</button><button data-v="abvideo" data-t="85">Piano</button>
       </div>
       <p class="tryit">Or flip it yourself:</p>
       <!-- LJUDEXEMPEL: lägg filerna i audio/, t.ex. audio/vocal-before.mp3 och audio/vocal-after.mp3,
@@ -617,19 +609,13 @@
 
 
 <script>
-// Video: visa "coming soon" tills video/auto-demo.mp4 finns
-(function () {
-  var v = document.getElementById('demo'), f = document.getElementById('vframe');
-  if (!v) return;
-  v.addEventListener('loadedmetadata', function () { f.classList.add('has-video'); });
-  var src = v.querySelector('source'); if (src) src.addEventListener('error', function () { v.removeAttribute('controls'); });
-})();
 // Före/efter: båda spåren spelar samtidigt, knapparna växlar vilket som hörs
 (function () {
-  var cards = document.querySelectorAll('.ab'), all = [], vid = document.getElementById('abvideo');
+  var cards = document.querySelectorAll('.ab'), all = [], vids = document.querySelectorAll('.frame video');
   function stopAll(but) { all.forEach(function (o) { if (o.a !== but) { o.a.pause(); o.b.pause(); o.pp.innerHTML = '&#9654;'; } }); }
-  vid.addEventListener('play', function () { stopAll(null); });
-  document.querySelectorAll('.chap button').forEach(function (k) { k.onclick = function () { vid.currentTime = +k.dataset.t; vid.play(); }; });
+  function stopVids(but) { vids.forEach(function (v) { if (v !== but) v.pause(); }); }
+  vids.forEach(function (v) { v.addEventListener('play', function () { stopAll(null); stopVids(v); }); });
+  document.querySelectorAll('.chap button').forEach(function (k) { k.onclick = function () { var v = document.getElementById(k.dataset.v); v.currentTime = +k.dataset.t; v.play(); }; });
   cards.forEach(function (c) {
     var a = new Audio(c.dataset.a), b = new Audio(c.dataset.b);
     a.preload = b.preload = 'metadata'; b.muted = true; a.loop = b.loop = true;
@@ -641,7 +627,7 @@
       var pp = c.querySelector('.pp'), bb = c.querySelector('.bb'), aa = c.querySelector('.aa'), bar = c.querySelector('.bar i');
       all.push({ a: a, b: b, pp: pp });
       pp.onclick = function () {
-        if (a.paused) { vid.pause(); stopAll(a);
+        if (a.paused) { stopVids(null); stopAll(a);
                         b.currentTime = a.currentTime; a.play(); b.play(); pp.innerHTML = '&#10074;&#10074;'; }
         else { a.pause(); b.pause(); pp.innerHTML = '&#9654;'; }
       };
