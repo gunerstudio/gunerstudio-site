@@ -299,6 +299,7 @@
     ["name", "email", "country", "os", "daw", "genre", "link", "why", "website"].forEach(function (k) { body.append(k, val(k)); });
     fetch(ENDPOINT, { method: "POST", mode: "no-cors", body: body }).then(function () {
       $("done").style.display = "block"; btn.textContent = "Sent";
+      if (window.countEvent && !val("website")) window.countEvent("beta-application");
     }, function () {
       btn.disabled = false; btn.textContent = "Send application";
       var e = $("err"); e.textContent = "Could not send right now. Press Copy text instead and email it to " + TO + "."; e.style.display = "block";
@@ -313,5 +314,6 @@
   });
 })();
 </script>
+<script src="stats.js"></script>
 </body>
 </html>

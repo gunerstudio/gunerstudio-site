@@ -307,6 +307,7 @@
     ["os", "daw"].forEach(function (k) { body.append(k, beta ? val(k) : ""); });
     fetch(ENDPOINT, { method: "POST", mode: "no-cors", body: body }).then(function () {
       btn.textContent = "Sent";
+      if (window.countEvent && !val("website")) window.countEvent("vadero-signup");
       show("done", "Thank you. A confirmation is on its way to your inbox. If it isn't there within an hour, check the spam folder or write to " + TO + ".");
     }, function () {
       btn.disabled = false; btn.textContent = "Put me on the list";
@@ -315,5 +316,6 @@
   });
 })();
 </script>
+<script src="stats.js"></script>
 </body>
 </html>
