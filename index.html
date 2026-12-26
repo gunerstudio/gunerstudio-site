@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bohus Strip – stop starting from zero | Analog channel strip with AI engine (AU/VST3)</title>
+<title>Bohus Strip – get ahead of your mix | Analog channel strip with AI engine (AU/VST3)</title>
 <meta name="description" content="Bohus Strip is an analog channel strip plugin (AU, VST3) for Mac and Windows, built from measurements of real studio hardware: preamp, EQ, compressors, dynamic EQ and de-esser. Now in beta.">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="canonical" href="https://gunerstudio.se/">
@@ -279,6 +279,9 @@
   .wrap { max-width:1160px; padding:0 48px; } .chips .wrap { padding:20px 48px; }
   @media (max-width:1240px) { nav a { margin-left:14px; font-size:14px; } }
   @media (max-width:900px) { body::before, body::after { width:8px; } .wrap { padding:0 24px; } .chips .wrap { padding:20px 24px; } }
+  .hero h1 { text-wrap:balance; } .hero .lead, .hero .sub { text-wrap:pretty; }
+  .duo { text-wrap:balance; } .duo span { display:block; color:var(--amber); }
+  .pcol h3 { font-size:26px; line-height:1.2; margin:14px 0 14px; }
 </style>
 </head>
 <body>
@@ -299,10 +302,9 @@
       <div>
         <div class="eyebrow">Bohus Strip · Beta 0.32</div>
         <p class="tagline">Get to know Bohus Strip. <span>It gets to know you.</span></p>
-        <h1>Stop starting from zero.</h1>
-        <p class="pain">Every track, the same twenty minutes of work before the music even starts to sound like music. Gate. EQ. Compressor. De-esser. Tweak, compare, tweak again.</p>
-        <p class="lead"><b>Bohus Strip does that part for you – the way <em>you</em> would have done it.</b></p>
-        <p class="sub">Press <b class="hl">AUTO</b> and play. A complete analog channel strip, measured knob by knob from real studio hardware, dials itself in for your track – then learns from every mix you finish, until it starts where you would have ended up.</p>
+        <h1>Get ahead of your mix.</h1>
+        <p class="lead">Real outboard, measured knob by knob. <b class="hl">AUTO</b> listens to your track and sets the whole strip in about 15 seconds. You take it from there.</p>
+        <p class="sub">Press Learn, and next time it starts closer to your sound.</p>
         <div class="cta"><a class="btn" href="beta.html">Get early access</a><a class="btn ghost" href="#video">&#9654;&ensp;Watch AUTO in action</a></div>
         <p class="small">Free full license for beta testers · Mac &amp; Windows · AU &amp; VST3 · No iLok, no subscription</p>
       </div>
@@ -410,17 +412,20 @@
 
   <section id="proof" class="proof">
     <div class="wrap">
+      <div class="center">
+        <h2 class="duo">We measured the hardware. <span>AUTO turns the knobs.</span></h2>
+      </div>
       <div class="pgrid">
         <div class="pcol">
           <div class="eyebrow">Analog</div>
-          <h2>Real hardware. Really measured.</h2>
+          <h3>Real hardware. Really measured.</h3>
           <p>Bohus Strip was built in a working studio in Fjällbacka, on the Swedish west coast, from the boxes in the rack – preamps, inductor and console EQs, VCA, diode, bus and FET compressors.</p>
           <p>Every one was measured switch position by switch position. The EQs step where the originals step. The compressors grab the way they grab. You're not getting someone's idea of "vintage" – you're getting the behaviour of the real thing.</p>
         </div>
         <div class="plus2">+</div>
         <div class="pcol">
           <div class="eyebrow">AI engine</div>
-          <h2>And something the hardware never had.</h2>
+          <h3>And something the hardware never had.</h3>
           <p>An engine that listens. It recognises vocal, drums, bass, guitar or a full mix, sets the whole strip, and matches the level – so you hear <em>better</em>, not just louder.</p>
           <p>And every time you press Learn, it learns your taste. The best of two worlds, in one channel strip.</p>
         </div>
@@ -432,7 +437,7 @@
     <div class="wrap">
       <div class="center">
         <div class="eyebrow">The AI engine · AUTO</div>
-        <h2>Your engineer's ears, built in.</h2>
+        <h2>Stop starting from zero.</h2>
         <p class="lead">Getting a channel to sound right takes a gate, an EQ, a compressor, a de-esser – and twenty minutes of tweaking. AUTO does the groundwork while the music plays, so you can spend your time on the part that's actually creative.</p>
       </div>
       <div class="flow">
