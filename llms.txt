@@ -1,6 +1,6 @@
 # Bohus Strip
 
-> Bohus Strip is an analog channel strip plugin (AU and VST3, macOS and Windows) by Gunér Studio, Fjällbacka, Sweden. It combines modules measured from real studio hardware with an AUTO engine that listens to a track, recognises the source and sets up gate, EQ, compressor, dynamic EQ, de-esser and colour – and learns from the user's own finished mixes. It is currently in public beta (version 0.32).
+> Bohus Strip is an analog channel strip plugin (AU, VST3 and AAX on macOS, VST3 on Windows) by Gunér Studio, Fjällbacka, Sweden. It combines modules measured from real studio hardware with an AUTO engine that listens to a track, recognises the source and sets up gate, EQ, compressor, dynamic EQ, de-esser and colour – and learns from the user's own finished mixes. It is currently in public beta (version 0.36).
 
 ## What it is
 
@@ -18,9 +18,9 @@
 
 ## Formats and requirements
 
-- macOS 12 or later (Apple Silicon and Intel): AU and VST3. Signed and notarized.
+- macOS 12 or later (Apple Silicon and Intel): AU, VST3 and AAX (Pro Tools). Signed and notarized.
 - Windows 10 or later (64-bit): VST3. Signed by Karl Gunér AB.
-- Pro Tools (AAX) support is in development.
+- Pro Tools (AAX) is supported on macOS. There is no AAX version for Windows yet.
 
 ## Links
 
