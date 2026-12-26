@@ -217,7 +217,8 @@
         <div class="field"><label for="link">Link to something you've worked on</label><input id="link" type="url" placeholder="Spotify, SoundCloud, YouTube, website…"></div>
         <div class="field"><label for="why">Why should you be one of the testers? *</label><textarea id="why" required></textarea></div>
         <div style="position:absolute;left:-9999px" aria-hidden="true"><label for="website">Leave empty</label><input id="website" type="text" tabindex="-1" autocomplete="off"></div>
-        <label class="check"><input id="agree" type="checkbox" required> I have read and accept the <a href="#terms">beta terms</a> below.</label>
+        <label class="check"><input id="agree" type="checkbox" required> <span>I have read and accept the <a href="#terms">beta terms</a> below.</span></label>
+        <label class="check"><input id="news" type="checkbox"> <span>Email me news and offers from Gunér Studio. You can unsubscribe at any time. <span class="muted">(Optional)</span></span></label>
         <button class="btn" type="submit">Send application</button><button class="btn ghost" type="button" id="copy">Copy text instead</button>
         <p class="note" id="err" style="color:#e8826b;display:none"></p>
         <div id="done">
@@ -241,7 +242,7 @@
         <li><b>Talking about it.</b> You're welcome to say that you're testing Bohus Strip and share your impressions, audio and screenshots. Please mention that it's a beta, since the sound and interface may still change.</li>
         <li><b>Your session audio stays with you.</b> The plugin doesn't send audio or project data anywhere.</li>
         <li><b>Selection.</b> Testers are chosen by Gunér Studio. There is no right to be selected, and the number of places is limited.</li>
-        <li><b>Your data.</b> Your application is used only to choose testers and to run the beta and the launch. It is stored by Karl Gunér AB (in Google Sheets), never sold or shared, and deleted on request – email <a href="mailto:karl@gunerstudio.se">karl@gunerstudio.se</a>. Applications from people not selected are deleted within six months.</li>
+        <li><b>Your data.</b> Your application is used only to choose testers and to run the beta and the launch. It is stored by Karl Gunér AB (in Google Sheets), never sold or shared, and deleted on request – email <a href="mailto:karl@gunerstudio.se">karl@gunerstudio.se</a>. Applications from people not selected are deleted within six months. If you tick the optional box for news and offers, your name and email address are also used to send you those, until you unsubscribe by replying to any of the emails or writing to the address above. Your choice doesn't affect the selection.</li>
         <li><b>Changes.</b> These terms may be updated during the beta. Testers will be told by email about any important change.</li>
       </ol>
       <p class="note">Beta organised by Karl Gunér AB (Gunér Studio), org. no. 559415-4725, Råröd 2C, 457 41 Fjällbacka, Sweden. Swedish law applies.</p>
@@ -270,6 +271,7 @@
       "Music I make: " + val("genre"),
       "Link: " + val("link"), "",
       "Why me:", val("why"), "",
+      "News and offers by email: " + ($("news").checked ? "Yes" : "No"),
       "I have read and accept the beta terms at gunerstudio.se/beta.html"
     ].join("\n");
   }
@@ -297,6 +299,7 @@
     btn.disabled = true; btn.textContent = "Sending…";
     var body = new URLSearchParams();
     ["name", "email", "country", "os", "daw", "genre", "link", "why", "website"].forEach(function (k) { body.append(k, val(k)); });
+    body.append("news", $("news").checked ? "yes" : "no");
     fetch(ENDPOINT, { method: "POST", mode: "no-cors", body: body }).then(function () {
       $("done").style.display = "block"; btn.textContent = "Sent";
       if (window.countEvent && !val("website")) window.countEvent("beta-application");
